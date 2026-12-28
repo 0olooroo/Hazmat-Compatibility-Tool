@@ -4635,7 +4635,7 @@ function render(){
 }
 const toast=(t,u)=>{clearTimeout(toast.t);$('toast').hidden=false;$('toast').firstElementChild.textContent=t;$('undo').onclick=()=>{u();$('toast').hidden=true;render()};toast.t=setTimeout(()=>$('toast').hidden=true,5000)};
 const rk=r=>[r[0],r[1],r[4]].join('|');
-function chips(){const r=(S.recent||[]).map(k=>DB.find(x=>rk(x)===k)).filter(Boolean);$('rec').hidden=!r.length;$('rec').innerHTML=r.map(x=>`<button data-r="${esc(rk(x))}" aria-label="Add ${esc(x[0]+' '+x[1])}">${dia(x[2])}${esc(x[0])}</button>`).join('')}
+function chips(){const r=(S.recent||[]).map(k=>DB.find(x=>rk(x)===k)).filter(Boolean);$('rec').hidden=!r.length;$('rec').innerHTML=r.map(x=>`<button data-r="${esc(rk(x))}" aria-label="Add ${esc(x[0]+' '+x[1])}">${dia(x[2])}${esc(x[0])}</button>`).join('')+'<button data-rc style="padding:0 16px">Clear recents</button>'}
 const pick=r=>{S.recent=[rk(r),...(S.recent||[]).filter(k=>k!==rk(r))].slice(0,10);add(make(...r));chips()};
 const kb=()=>{const t=S.abc;$('q').inputMode=t?'text':'numeric';$('kb').textContent=t?'123':'ABC';$('q').placeholder=t?'Name or class':'UN number'};
 const add=i=>{S.items.push(i);fresh=i.id;scrollTo({top:0});$('q').value='';$('q').blur();$('hits').hidden=true;render()};
@@ -4657,7 +4657,7 @@ function search(){
 }
 $('q').addEventListener('input',search);
 $('hits').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)pick(found[+b.dataset.h])});
-$('rec').onclick=e=>{const b=e.target.closest('[data-r]');if(b){const r=DB.find(x=>rk(x)===b.dataset.r);if(r)pick(r)}};
+$('rec').onclick=e=>{if(e.target.closest('[data-rc]')){const x=S.recent;S.recent=[];save();chips();toast('Recents cleared',()=>{S.recent=[...new Set([...S.recent,...x])].slice(0,10);chips()});return}const b=e.target.closest('[data-r]');if(b){const r=DB.find(x=>rk(x)===b.dataset.r);if(r)pick(r)}};
 $('kb').onclick=()=>{S.abc=!S.abc;kb();save();$('q').focus()};
 $('q').onfocus=()=>{document.querySelector('nav').className='typing';setTimeout(()=>{if(document.activeElement===$('q'))$('q').scrollIntoView({block:'start'})},250)};
 $('q').onblur=()=>setTimeout(()=>document.querySelector('nav').className='',150);
@@ -4682,7 +4682,7 @@ $('res').addEventListener('click',async e=>{
   if(e.target.closest('[data-rm]')){const k=+box.dataset.i,[x]=S.items.splice(k,1);render();toast('Removed '+(x.un||x.name),()=>S.items.splice(k,0,x));return}
   if(e.target.dataset.fis!==undefined){S.items[+box.dataset.i].fisOk=true;render()}
   if(e.target.dataset.cnf!==undefined){S.items[+box.dataset.i].cnf=true;render()}
-  if(e.target.id==='clear'){if(armed){const x=S.items;S.items=[];armed=0;render();scrollTo({top:0});toast('List cleared',()=>S.items=x)}else{armed=1;e.target.textContent='Tap again to clear';setTimeout(()=>{armed=0;if($('clear'))$('clear').textContent='Clear list'},3000)}}
+  if(e.target.id==='clear'){if(armed){const x=S.items;S.items=[];armed=0;render();scrollTo({top:0});toast('List cleared',()=>S.items=x.concat(S.items))}else{armed=1;e.target.textContent='Tap again to clear';setTimeout(()=>{armed=0;if($('clear'))$('clear').textContent='Clear list'},3000)}}
   if(e.target.id==='copy'){try{await navigator.clipboard.writeText(last);e.target.textContent='Copied'}catch(x){const c=$('cp');c.hidden=false;c.value=last;c.focus();c.select()}}
 });
 const show=s=>{for(const x of['load','ref','about'])$(x).hidden=x!==s;$('vw').hidden=s!=='load';for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.s===s);scrollTo(0,0)};
