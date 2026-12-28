@@ -56,13 +56,14 @@ header .in{display:flex;align-items:center;gap:12px}header svg{width:36px;height
 #whoq{scroll-margin-top:60px}#whoq h3{margin:0 0 4px;font-size:18px;font-weight:750;font-stretch:108%}
 .qa{padding:12px 0;border-top:1px solid var(--line)}.qa:first-child{border-top:0}.qa b{display:block;line-height:1.3;font-weight:650}.qa p{margin:3px 0 0!important;font-size:14px!important;color:var(--mute)}.qa .seg{margin-top:9px}
 .res{border-radius:12px;padding:12px;margin:4px 0 0;background:var(--soft);font-size:15px;line-height:1.35}.res b{display:block;font-size:17px;margin-bottom:2px}
+.res.no{background:var(--no);color:#fff}.why{margin:12px 0 0;font-size:15px;line-height:1.4}.why ul{margin:4px 0 10px;padding-left:20px}.why li{margin:4px 0}.why p{margin:0!important}#who>[data-x]{width:100%;margin-top:10px}
 .el{list-style:none;margin:10px 0 0;padding:0}.el li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.25}.el .dia{width:36px;height:36px}
 .tag{border-radius:8px;padding:5px 9px;font-weight:700;font-size:13px}
 #whob{width:100%;margin-top:10px;background:#fff;color:#141516;border:0}#whor{width:100%;margin-top:10px}
 .warn button{display:block;margin-top:8px;width:100%;background:#fff;color:#141516;border:0}
 .ask{background:var(--card);border:2px solid var(--chk);border-radius:16px;padding:14px;margin:12px 0}.ask p{margin:4px 0 12px;font-size:15px}
 </style>
-<header><div class="in"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 1 49 25 25 49 1 25Z" fill="#fff"/><path d="M23.6 6.5V43.5L5 25Z" fill="#f26a1b"/><path d="M26.4 6.5V43.5L45 25Z" fill="#c4122b"/></svg><div><h1>HAZMAT load check <small id="ver">v11</small></h1><span>AFMAN 24-604, Change 1 (17 Aug 2026)</span></div></div></header>
+<header><div class="in"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 1 49 25 25 49 1 25Z" fill="#fff"/><path d="M23.6 6.5V43.5L5 25Z" fill="#f26a1b"/><path d="M26.4 6.5V43.5L45 25Z" fill="#c4122b"/></svg><div><h1>HAZMAT load check <small id="ver">v13</small></h1><span>AFMAN 24-604, Change 1 (17 Aug 2026)</span></div></div></header>
 <div id="vw"><div class="in"><div id="verdict" aria-live="polite"><div class="ic"></div><div><b></b><p></p></div></div><div id="tally" hidden></div><button id="whob" hidden>Check passenger eligibility</button></div></div>
 <div id="bar" aria-hidden="true"><div class="in"></div></div>
 <main>
@@ -75,7 +76,7 @@ header .in{display:flex;align-items:center;gap:12px}header svg{width:36px;height
 </div>
 <div id="whoq" class="ask" hidden><h3>Passenger eligibility</h3><div id="who"></div></div>
 <div id="paxq" class="ask" hidden><b>Will passengers be aboard?</b><p>This load has explosives that may only go together on cargo aircraft.</p><div class="seg" id="pax" role="group" aria-label="Passengers aboard"><button data-v="0">No, cargo only</button><button data-v="1">Yes</button></div></div>
-<p class="mute" id="ch3n" hidden>Use only for cargo approved to move under Chapter 3 of the manual.</p>
+<p class="mute" id="ch3n" hidden>Use only when the mission paperwork shows Chapter 3 approval. Not for contract aircraft, and not for redeployments unless readiness is affected (3.3).</p>
 <style>
 .sb{position:relative}.sb svg{position:absolute;left:15px;top:16px;color:var(--mute);pointer-events:none}
 #q{min-height:54px;padding-left:48px;font-size:17px;border:1.5px solid var(--ink);border-radius:14px}
@@ -140,6 +141,7 @@ th{font-weight:650;padding:2px 6px}th.name{position:sticky;left:-8px;text-align:
 <h2>Who can fly with what</h2>
 <div class="card"><table class="elig"><tr><th></th><th>Anyone else</th><th>Duty or space req.</th><th>Exempt</th></tr><tr><th>P5</th><td class="v0">OK</td><td class="v0">OK</td><td class="v0">OK</td></tr><tr><th>P4</th><td class="v1">Check</td><td class="v0">OK</td><td class="v0">OK</td></tr><tr><th>P3</th><td class="v3">No</td><td class="v3">No</td><td class="v0">OK</td></tr><tr><th>P2</th><td class="v3">No</td><td class="v3">No</td><td class="v1">Check</td></tr><tr><th>P1</th><td class="v3">No</td><td class="v3">No</td><td class="v1">Check</td></tr></table><p class="mute">No: not allowed, but P3 can go if a deviation is approved. Check on P4: some people need a deviation. Check on P1 and P2: ask a certifier.</p></div>
 <h2>Which group are they?</h2>
+<div class="card"><h3>Working aircrew</h3><p>Pilots, loadmasters and others listed as crew for that flight are not passengers, so P codes do not stop them. Crew riding home, or anyone on the passenger manifest, count as passengers.</p></div>
 <div class="card"><h3>Exempt</h3><p>No deviation needed (A22.1.6.5):</p><ul><li>Participants</li><li>Guards</li><li>Couriers</li><li>Technical escorts responsible for the cargo</li><li>Maintenance personnel assigned to support that aircraft</li></ul><p>Everyone aboard must be in this group to use it.</p></div>
 <div class="card"><h3>What makes a participant</h3><p>All three must be true:</p><ul><li>The unit is moving for a deployment, contingency, emergency or exercise, or on a SAAM flown only for that unit.</li><li>They belong to the unit that is moving.</li><li>The cargo is that unit's own.</li></ul><p>Being active duty is not enough. Anyone outside the unit counts as a passenger (A22.1.4 and Attachment 1).</p></div>
 <div class="card"><h3>Duty or space required</h3><p>On official travel, but not moving with their unit. P5 and P4 are fine. P3 needs a deviation.</p></div>
@@ -148,8 +150,11 @@ th{font-weight:650;padding:2px 6px}th.name{position:sticky;left:-8px;text-align:
 <h2>If a deviation is approved</h2>
 <div class="card"><ul><li>The command with operational control of the aircraft sets who approves it. It is for exceptional cases only.</li><li>Put the approval statement and deviation number on every copy of the passenger manifest.</li><li>Keep passengers separated from the item.</li><li>Have an aircrew member watch passengers and keep them as far away as possible.</li><li>No deviations on contracted commercial aircraft.</li></ul><p class="mute">A deviation is about passengers. A waiver is about items that are not compatible. See A22.1.2 and A22.1.6.</p></div>
 <h2>Special cases</h2>
-<div class="card"><h3>Radioactive, Class 7</h3><p>With a Yellow II or Yellow III label, passengers may fly only if the total transport index is 50 or less, no Yellow III package is over 3.0, and it is for research or medical use. Never with a Type B(M) package (A22.1.7).</p></div>
+<div class="card"><h3>Radioactive, Class 7</h3><p>The code comes from the label (provision A507): Yellow III is P3, Yellow II is P4, White I or no label is P5. With passengers, Yellow II and III must be for research or medical use, with a total transport index of 50 or less and no Yellow III package over 3.0. Never with a Type B(M) package (A22.1.7).</p><p>Keep Yellow II and III at least 2 pallet positions (176 in) from every person, crew included (A3.3.7.5.4).</p></div>
 <div class="card"><h3>Dry ice, UN1845</h3><p>It is P5, but passengers must sit forward of it (A3.3.9.6.2). The C-40A combi seats them behind the cargo, so ask a certifier.</p></div>
+<div class="card"><h3>Codes with a catch</h3><ul><li>P3 with provision A4: if toxic by inhalation, no deviation is ever allowed.</li><li>P5 with provision A1: in a single packaging, treat it as P4.</li><li>Shipped under a special approval marked Cargo Aircraft Only: treat it as cargo only, even if the table says P5 (A17).</li><li>Excepted quantities have no passenger limits.</li></ul></div>
+<div class="card"><h3>Oxygen</h3><p>If people share a compartment with hazmat that can give off toxic, corrosive or irritating fumes, or displace oxygen, everyone needs supplemental oxygen on top of the aircraft system (A22.1.3).</p></div>
+<div class="card"><h3>Chapter 3 moves</h3><p>Everyone aboard must be a participant. If seats go to anyone else, Chapter 3 may not be used for the cargo (3.6).</p></div>
 <div class="card"><h3>Some explosive pairs</h3><p>A few pairs may go together on cargo aircraft only. The app turns them red when passengers are aboard (Table A18.2 notes).</p></div>
 <p class="mute">Condensed from AFMAN 24-604, Change 1. Read the publication for the exact wording.</p>
 </section>
@@ -162,11 +167,11 @@ th{font-weight:650;padding:2px 6px}th.name{position:sticky;left:-8px;text-align:
 <p>When a newer change is issued, this app is out of date.</p>
 <h2>What it covers</h2>
 <p>Military aircraft, and commercial aircraft under DOT-SP 7573 or 9232. It does not cover trucks (49 CFR 177.848), vessels (49 CFR 176 or the IMDG Code) or ordinary commercial air (IATA or ICAO). Those have their own segregation tables.</p>
-<p>It checks compatibility between items. It does not check packaging, quantity limits, or explosives packed in the same outer container (A18.3.3).</p>
+<p>It checks compatibility between items. It does not check packaging, quantity limits, the criticality safety index, or explosives packed in the same outer container (A18.3.3).</p>
 <h2>C-40A mode</h2>
 <p>All cargo has 8 pallets and combi has 3, in one row, 88 in along the aircraft, numbered from the nose. A pair that must be separated passes only when at least one full pallet position is between the two. It does not check weight and balance, dry ice limits or food on the same pallet.</p>
-<p>With passengers aboard, it checks each item's P code (Table A4.2). Hazmat can also go in the forward or aft lower lobe in any setup. The lobes cannot be reached in flight, so only life-saving appliances (UN2990 and UN3072) pass there without a check, based on paragraph 1.11.4.</p>
-<p>Exempt people are those in A22.1.6.5: participants, guards, couriers, technical escorts responsible for the cargo, and maintenance personnel assigned to the aircraft. The app asks up to four questions to work out who is aboard, and uses the strictest rule until they are answered. A no or not sure answer never loosens a result. All cargo assumes no passengers. Other aircraft get the compatibility check only.</p>
+<p>With passengers aboard, it checks each item's P code (Table A4.2). A few items are listed twice in the manual with different codes. The app uses the stricter one and says so. Hazmat can also go in the forward or aft lower lobe in any setup. The lobes cannot be reached in flight, so only life-saving appliances (UN2990 and UN3072) pass there without a check, based on paragraph 1.11.4.</p>
+<p>Exempt people are those in A22.1.6.5: participants, guards, couriers, technical escorts responsible for the cargo, and maintenance personnel assigned to the aircraft. The app asks a few questions to work out who is aboard, and uses the strictest rule until they are answered. If nothing on the load can be cleared, such as P2, it skips them and explains why. A no or not sure answer never loosens a result. All cargo assumes no passengers. Other aircraft get the compatibility check only.</p>
 <h2>How it handles doubt</h2>
 <p>If the lookup does not say whether a Class 8 item is liquid, or which hazard zone a 2.3 gas is in, the app assumes the stricter case and asks you to confirm. Only the primary hazard is used, as A18.2.1 requires.</p>
 <h2>When items conflict</h2>
@@ -263,6 +268,7 @@ function explosives(a,b,pax){
   if(A==='L'&&B==='L')return a.un===b.un&&a.name===b.name?r(C,'Group L may only travel with an identical item. Confirm these are identical.',t+', Note 6'):r(X,'Group L may only travel with an identical item.',t+', Note 6');
   for(const[p,q]of[[a,b],[b,a]])if(N7.includes(q.un)&&['1.1','1.2'].includes(div(p)))
     return a.un===b.un?r(C,'Same UN number, but Note 7 bars Class 1.1 and 1.2 from '+q.un+'. Have a certifier rule on it.',t+', Note 7'):r(X,'Class 1.1 and 1.2 may not ship with '+q.un+'.',t+', Note 7');
+  if(cell2(A,B)!=='X'&&(a.un==='UN0083')!==(b.un==='UN0083'))return r(C,'Groups '+A+' and '+B+' are compatible, but blasting explosive type C containing chlorate must be segregated from explosives containing ammonium nitrate or other ammonium salts. Check the contents.','Table A4.2, 123');
   if(cell2(A,B)!=='X')return r(OK,'Groups '+A+' and '+B+': no restriction.',t);
   for(const[p,q]of[[a,b],[b,a]])if(p.mk663&&grp(p)==='B'&&'CDEFGHS'.includes(grp(q)))return r(OK,'Allowed because the group B item is in an EOD MK 663 MOD 0 container.',t+', Note 2');
   let n=0;
@@ -326,44 +332,84 @@ function chapter3(a,b){
 const pair=(a,b,m)=>m.ch3?chapter3(a,b):standard(a,b,m.pax);
 // ---- C-40A load planning ----
 const LSA=['UN2990','UN3072'];
-const pcode=i=>(/\bP([1-5])\b/.exec(i.sp||'')||[])[1]||'';
+// Radioactive labels: N none, W White I, Y2 Yellow II, Y3 Yellow III, ? not stated (treated as Yellow III). Provision A507.
+const radl=i=>div(i)==='7'?i.rad||'?':'';
+const pcode=i=>{const l=radl(i);return l?{N:'5',W:'5',Y2:'4'}[l]||'3':(/\bP ?([1-5])\b/.exec(i.sp||'')||[])[1]||''};
+const prov=(i,c)=>(i.sp||'').split(/[ ,*]+/).includes(c);
 const DECK={cargo:8,combi:3,pax:0};
 // Lower lobes: F forward, A aft, L not yet chosen
 const low=p=>p==='F'||p==='A'||p==='L';
 const bellyOk=i=>LSA.includes(i.un);
 // Issues for one item, given the cabin setup. cfg: cargo | combi | pax
-// who: 0 anyone or not sure, 1 all duty or space required, 2 only people exempt under A22.1.6.5
+// who: 0 anyone or not sure, 1 all duty or space required, 2 only people exempt under A22.1.6.5, 3 working aircrew only
 function itemIssues(i,m){
-  const o=[],px=m.cfg!=='cargo',p=pcode(i),ex=m.who===2,dv='Deviation marked approved. Put the approval statement and number on every manifest copy, separate passengers from the item, and have an aircrew member watch them.';
+  const o=[],px=m.cfg!=='cargo'&&m.who!==3,p=pcode(i),ex=m.who===2,l=radl(i),dv='Deviation marked approved. Put the approval statement and number on every manifest copy, separate passengers from the item, and have an aircrew member watch them.';
   if(p==='1'&&(!px||ex))o.push(r(C,'P1: needs a dedicated airlift, such as a SAAM.','Table A4.2, P1'));
-  if(px){
+  if(px&&l){
+    const hot=l==='?'||l==='Y3'||l==='Y2';
+    if(/TYPE B\(M\)/i.test(i.name)&&!ex)o.push(r(X,'Type B(M) packages may not fly with passengers.','A22.1.7.3'));
+    else if(hot&&!ex){
+      if(!i.med)o.push(r(X,'Yellow II or III radioactive material may not fly with passengers unless it is for research, medical diagnosis or treatment. No deviation is allowed otherwise.','A22.1.7.1 and A507'));
+      else if(l!=='Y2'&&!i.dev)o.push(r(X,'Yellow III is handled as P3: do not load with passengers unless a deviation is approved.','A507 and A22.1.6'));
+      else if(l==='Y2'&&!m.who&&!i.dev)o.push(r(C,'Yellow II is handled as P4: fine for duty or space required passengers. Anyone else needs an approved deviation.','A507 and A22.1.6.5.6'));
+      if(i.med)o.push(r(C,'Confirm the total transport index is 50 or less'+(l==='Y2'?'.':', and no Yellow III package is over 3.0.')+(i.dev?' '+dv:''),'A22.1.7.1'));
+    }else if(l==='W')o.push(r(C,'Labeled radioactive material: keep it as far from people as possible.','A22.1.7.2'));
+  }else if(px&&!i.eq){
     if(p==='1'||p==='2')o.push(ex?r(C,'P'+p+': exempt people do not need a deviation, but this code never allows one. Have a certifier confirm before they fly with it.','Table A4.2, P'+p+', and A22.1.6.5')
       :r(X,'P'+p+': not allowed with passengers, and no deviation can be granted.','Table A4.2, P'+p));
+    else if(p==='3'&&prov(i,'A4'))o.push(ex?r(C,'P3 with provision A4: if it is toxic by inhalation, no deviation is ever allowed. Have a certifier confirm before exempt people fly with it.','Table A4.2, P3 and A4')
+      :r(X,'P3 with provision A4: toxic by inhalation in PG I. Not allowed with passengers, and no deviation can be granted.','Table A4.2, P3 and A4'));
     else if(p==='3'&&!ex)o.push(i.dev?r(C,dv,'A22.1.6'):r(X,'P3: do not load with passengers unless a deviation is approved.','Table A4.2, P3, and A22.1.6'));
     else if(p==='4'&&!m.who)o.push(i.dev?r(C,dv,'A22.1.6'):r(C,'P4: fine for duty or space required passengers. Anyone else needs an approved deviation.','Table A4.2, P4, and A22.1.6.5.6'));
+    else if(p==='5'&&prov(i,'A1')&&!m.who&&!i.comb&&!i.dev)o.push(r(C,'P5 only in combination packaging. In a single packaging it is handled as P4: duty or space required passengers only.','Table A4.2, P5 and A1'));
     else if(!p)o.push(r(C,'No passenger code on file for this item. Check Table A4.1, column 7.','A22.1'));
-    if(div(i)==='7')o.push(/TYPE B\(M\)/i.test(i.name)&&!ex?r(X,'Type B(M) packages may not fly with passengers.','A22.1.7.3'):r(C,'Yellow II or III labels: total transport index 50 or less, no Yellow III package over 3.0, and only for research or medical use. Seat everyone as far away as possible.','A22.1.7'));
-    if(i.un==='UN1845'&&m.cfg==='combi')o.push(r(C,'Passengers must sit forward of dry ice. The C-40A combi seats them behind the cargo, so this rule is not met as written.','A3.3.9.6.2'));
+  }
+  if(l==='?'||l==='Y2'||l==='Y3'){
+    const t='Yellow II and III must stay at least 2 pallet positions (176 in) from every person, crew included. ';
+    if(px&&m.cfg==='combi'&&(m.pos===2||m.pos===3))o.push(r(X,t+'Pallet '+m.pos+' is too close to the passengers.','A3.3.7.5.4'));
+    else if(px&&(m.pos==='A'&&m.cfg==='combi'||m.cfg==='pax'))o.push(r(X,t+'Passengers sit directly above this lower lobe.','A3.3.7.5.4'));
+    else o.push(r(C,t+(m.pos?'Measure it for this position.':'Pick a position, then measure it.')+' If the total transport index is over 50, the distance is 30 ft.','A3.3.7.5.4'));
+  }
+  if(i.un==='UN1845'){
+    if(px&&m.cfg==='combi')o.push(r(C,'Passengers must sit forward of dry ice. The C-40A combi seats them behind the cargo, so this rule is not met as written.','A3.3.9.6.2'));
+    o.push(r(C,'Dry ice has a quantity limit for each aircraft. The manual has no C-40A table, so work it out with Figure A3.6.','A3.3.9.6.7'));
   }
   if(low(m.pos)&&!bellyOk(i))o.push(r(C,'The lower lobes cannot be reached in flight, and hazmat must be accessible. Only the items listed in 1.11 are excepted.','1.8.2 and 1.11'));
   return o;
 }
+// Chapter 3 cargo may not fly with nonparticipants. part: 1 when they said it is a unit move
+function loadIssue(m){
+  if(!m.ch3||m.cfg==='cargo'||m.who===3)return null;
+  if(!m.done)return r(C,'Chapter 3 may only be used when everyone aboard is a participant. Answer the passenger questions.','3.6');
+  if(m.who!==2)return r(X,'Chapter 3 may not be used when anyone aboard is not a participant. Switch to Standard airlift.','3.6');
+  return m.part?null:r(C,'Guards, couriers and escorts are exempt from deviations, but Chapter 3 requires participants. Have a certifier confirm.','3.6');
+}
 // Who-is-aboard questions. Answers 1 yes, 0 no or not sure, undefined unanswered.
 const ASK={
+  n:['Is anyone aboard besides the working aircrew?','Working aircrew means listed as crew for this flight: pilots, loadmasters, crew chief. Crew riding home count as passengers.'],
   m:['Is this a unit moving for a deployment, contingency, emergency or exercise?','Or a SAAM flown only for that unit.'],
   u:['Is everyone aboard part of that unit?','Guards, couriers, technical escorts for this cargo and maintenance assigned to this aircraft are fine too.'],
   c:['Is all the hazmat that unit\'s own cargo?',''],
   g:['Is everyone aboard a guard, courier, technical escort for this cargo, or maintenance assigned to this aircraft?',''],
   d:['Is everyone aboard a duty or space required passenger?','Answer no if anyone is flying space available.']};
 // Returns the questions to show, and who: 0 anyone, 1 duty, 2 exempt. done is false until the path is finished.
-function aboard(q){
-  const show=['m'],end=(who,done)=>({show,who,done});
+// hard: nothing on the load can be cleared by a deviation or by duty status, so the other questions are skipped unless q.x is set.
+function aboard(q,hard){
+  const show=['n'],end=(who,done,stop)=>({show,who,done,stop:!!stop});
+  if(q.n===undefined)return end(0,false);
+  if(!q.n)return end(3,true);
+  if(hard&&!q.x)return end(0,true,true);
+  show.push('m');
   if(q.m===undefined)return end(0,false);
   if(q.m){show.push('u');if(q.u===undefined)return end(0,false);
     if(q.u){show.push('c');if(q.c===undefined)return end(0,false);if(q.c)return end(2,true)}}
   else{show.push('g');if(q.g===undefined)return end(0,false);if(q.g)return end(2,true)}
   show.push('d');return q.d===undefined?end(0,false):end(q.d?1:0,true);
 }
+// Items that can never fly with passengers, and items whose answer depends on who is aboard
+const never=i=>!i.eq&&(radl(i)?/TYPE B\(M\)/i.test(i.name):/[12]/.test(pcode(i))||pcode(i)==='3'&&prov(i,'A4'));
+const depends=i=>!i.eq&&!never(i)&&(radl(i)?radl(i)!=='N'&&radl(i)!=='W':/[34]/.test(pcode(i))||!pcode(i)||pcode(i)==='5'&&prov(i,'A1')&&!i.comb);
+const hardStop=(I,ch3)=>!ch3&&I.some(never)&&!I.some(depends);
 const needsGap=q=>q.v===O||/Note 5$/.test(q.ref);
 // ok: one full position between. Anything else: not met, or cannot be confirmed here
 function gap(pa,pb){
@@ -546,8 +592,8 @@ function arrange(n,need,deck,far){
 ["UN3048","ALUMINIUM PHOSPHIDE PESTICIDES","6.1","","I","P5, A8","A10.5.",113],
 ["UN1309","ALUMINIUM POWDER, COATED","4.1","","II","P5","A8.3.",113],
 ["UN1309","ALUMINIUM POWDER, COATED","4.1","","III","P5","A8.3.",113],
-["UN1396","ALUMINIUM POWDER, UNCOATED","4.3","","II","P4, A19, A20 P5, A19, A20","A8.3. A8.3.",113],
-["UN1396","ALUMINIUM POWDER, UNCOATED","4.3","","III","","A8.3.",113],
+["UN1396","ALUMINIUM POWDER, UNCOATED","4.3","","II","P4, A19, A20","A8.3.",113],
+["UN1396","ALUMINIUM POWDER, UNCOATED","4.3","","III","P5, A19, A20","A8.3.",113],
 ["UN2715","ALUMINIUM RESINATE","4.1","","III","P5","A8.3.",113],
 ["UN1398","ALUMINIUM SILICON POWDER, UNCOATED","4.3","","III","P5, A1, A19","A8.3.",113],
 ["UN3170","ALUMINIUM SMELTING BY-PRODUCTS or ALUMINIUM REMELTING BY-PRODUCTS","4.3","","II","P4","A8.3.",113],
@@ -1316,9 +1362,9 @@ function arrange(n,need,deck,far){
 ["UN1761","CUPRIETHYLENEDIAMINE SOLUTION","8","6.1","II","P4","A12.2.",141],
 ["UN1761","CUPRIETHYLENEDIAMINE SOLUTION","8","6.1","III","P5","A12.2.",141],
 ["UN0070","CUTTERS, CABLE, EXPLOSIVE","1.4S","","","P5","A5.17.",141],
-["UN1588","CYANIDES, INORGANIC, SOLID N.O.S.","6.1","","I","P5, N74, N75 P5, N74, N75","A10.5.",142],
+["UN1588","CYANIDES, INORGANIC, SOLID N.O.S.","6.1","","I","P5, N74, N75","A10.5.",142],
 ["UN1588","CYANIDES, INORGANIC, SOLID N.O.S.","6.1","","II","P5, N74, N75","A10.5.",142],
-["UN1588","CYANIDES, INORGANIC, SOLID N.O.S.","6.1","","III","","A10.5.",142],
+["UN1588","CYANIDES, INORGANIC, SOLID N.O.S.","6.1","","III","P5, N74, N75","A10.5.",142],
 ["UN1935","CYANIDE SOLUTIONS, N.O.S.","6.1","","I","P3","A10.4.",142],
 ["UN1935","CYANIDE SOLUTIONS, N.O.S.","6.1","","II","P4","A10.4.",142],
 ["UN1935","CYANIDE SOLUTIONS, N.O.S.","6.1","","III","P5","A10.4.",142],
@@ -1875,8 +1921,8 @@ function arrange(n,need,deck,far){
 ["UN2030","HYDRAZINE AQUEOUS SOLUTION, with more than 37% hydrazine by mass","8","6.1","II","P4, A510","A12.2.",166],
 ["UN2030","HYDRAZINE AQUEOUS SOLUTION, with more than 37% hydrazine by mass","8","6.1","III","P4","A12.2",166],
 ["UN3484","HYDRAZINE AQUEOUS SOLUTION, FLAMMABLE with more than 37% hydrazine by mass","8","3, 6.1","I","P3","A12.2",166],
-["UN1787","HYDRIODIC ACID","8","","II","P5, A3, N41 P5","A12.2.",166],
-["UN1787","HYDRIODIC ACID","8","","III","","A12.2.",166],
+["UN1787","HYDRIODIC ACID","8","","II","P5, A3, N41","A12.2.",166],
+["UN1787","HYDRIODIC ACID","8","","III","P5","A12.2.",166],
 ["UN1788","HYDROBROMIC ACID with more than 49% hydrobromic acid","8","","II","P4, N41","A12.2.",166],
 ["UN1788","HYDROBROMIC ACID with more than 49% hydrobromic acid","8","","III","P5","A12.2.",166],
 ["UN1964","HYDROCARBON GAS, MIXTURES COMPRESSED, N.O.S.","2.1","","","P4","A6.3., A6.5.",167],
@@ -1919,7 +1965,7 @@ function arrange(n,need,deck,far){
 ["UN2865","HYDROXYLAMINE SULFATE","8","","III","P5","A12.3.",168],
 ["UN0508","1-HYDROXYBENZOTRIAZOLE ANHYDROUS dry or wetted with less than 20%, by mass","","","","","FORBIDDEN",169],
 ["UN3474","1-HYDROXYBENZOTRIAZOLE ANHYDROUS, MONOHYDRATE","4.1","","I","P4, N90","A8.3.",169],
-["UN1791","HYPOCHLORITE SOLUTIONS","8","","II","P5, 148, A7, N34","A12.2. A12.2.",169],
+["UN1791","HYPOCHLORITE SOLUTIONS","8","","II","P5, 148, A7, N34","A12.2.",169],
 ["UN1791","HYPOCHLORITE SOLUTIONS","8","","III","P5, 386, N34","A12.2.",169],
 ["UN3212","HYPOCHLORITES, INORGANIC, N.O.S.","5.1","","II","P5, 349, A9","A9.6.",169],
 ["UN0121","IGNITERS","1.1G","","","P4","A5.25.",169],
@@ -2498,8 +2544,8 @@ function arrange(n,need,deck,far){
 ["UN3464","ORGANOPHOSPHORUS COMPOUND, SOLID, TOXIC, N.O.S.","6.1","","I","P3, 5","A10.6.",192],
 ["UN3464","ORGANOPHOSPHORUS COMPOUND, SOLID, TOXIC, N.O.S.","6.1","","II","P4","A10.6.",192],
 ["UN3464","ORGANOPHOSPHORUS COMPOUND, SOLID, TOXIC, N.O.S.","6.1","","III","P5","A10.6.",192],
-["UN3279","ORGANOPHOSPHORUS COMPOUND, TOXID, FLAMMABLE, N.O.S.","6.1","3","I","P5","A10.4",192],
-["UN3279","ORGANOPHOSPHORUS COMPOUND, TOXID, FLAMMABLE, N.O.S.","6.1","3","II","P5","A10.4",192],
+["UN3279","ORGANOPHOSPHORUS COMPOUND, TOXID, FLAMMABLE, N.O.S.","6.1","3","I","P3","A10.4",192],
+["UN3279","ORGANOPHOSPHORUS COMPOUND, TOXID, FLAMMABLE, N.O.S.","6.1","3","II","P4","A10.4",192],
 ["UN2784","ORGANOPHOSPHOROUS PESTICIDES, LIQUID, FLAMMABLE, TOXIC, flashpoint less than 23 degrees C","3","6.1","I","P3","A7.2.",192],
 ["UN2784","ORGANOPHOSPHOROUS PESTICIDES, LIQUID, FLAMMABLE, TOXIC, flashpoint less than 23 degrees C","3","6.1","II","P4","A7.2.",192],
 ["UN3018","ORGANOPHOSPHORUS PESTICIDES, LIQUID, TOXIC","6.1","","I","P3, N76","A10.4.",192],
@@ -2531,7 +2577,7 @@ function arrange(n,need,deck,far){
 ["UN2471","OSMIUM TETROXIDE","6.1","","I","P5, A8, N33, N34","A10.5.",193],
 ["NA3082","OTHER REGULATED SUBSTANCES, LIQUID, N.O.S.","9","","III","P5","A13.2.",193],
 ["NA3077","OTHER REGULATED SUBSTANCES, SOLID, N.O.S.","9","","III","P5","A13.2.",193],
-["UN3139","OXIDIZING LIQUID, N.O.S.","5.1","","I","P3, 62, 127, A2","A9.5. A9.5.",193],
+["UN3139","OXIDIZING LIQUID, N.O.S.","5.1","","I","P3, 62, 127, A2","A9.5.",193],
 ["UN3139","OXIDIZING LIQUID, N.O.S.","5.1","","II","P4, 62, 127, 148, A2","A9.5.",193],
 ["UN3139","OXIDIZING LIQUID, N.O.S.","5.1","","III","P5, 62, 127, 148, A2","A9.5.",193],
 ["UN3098","OXIDIZING LIQUID, CORROSIVE, N.O.S.","5.1","8","I","P3, 62","A9.5.",193],
@@ -2726,13 +2772,13 @@ function arrange(n,need,deck,far){
 ["UN3314","PLASTIC MOULDING COMPOUND in dough, sheet, or extruded rope form evolving flammable vapor","9","","III","P5","A13.17.",199],
 ["UN2006","PLASTICS, NITROCELLULOSE BASED, SELF- HEATING, N.O.S.","4.2","","III","P2","A8.3.",199],
 ["UN2733","POLYAMINES, FLAMMABLE, CORROSIVE, N.O.S. or AMINES, FLAMMABLE, CORROSIVE N.O.S.","3","8","I","P3","A7.2.",200],
-["UN2733","POLYAMINES, FLAMMABLE, CORROSIVE, N.O.S. or AMINES, FLAMMABLE, CORROSIVE N.O.S.","3","8","II","P5","A7.2.",200],
-["UN2733","POLYAMINES, FLAMMABLE, CORROSIVE, N.O.S. or AMINES, FLAMMABLE, CORROSIVE N.O.S.","3","8","III","P5","A7.2.",200],
+["UN2733","POLYAMINES, FLAMMABLE, CORROSIVE, N.O.S. or AMINES, FLAMMABLE, CORROSIVE N.O.S.","3","8","II","P4","A7.2.",200],
+["UN2733","POLYAMINES, FLAMMABLE, CORROSIVE, N.O.S. or AMINES, FLAMMABLE, CORROSIVE N.O.S.","3","8","III","P4","A7.2.",200],
 ["UN2735","POLYAMINES, LIQUID, CORROSIVE, N.O.S. or AMINES, LIQUID, CORROSIVE, N.O.S.","8","","I","P3","A12.2.",200],
 ["UN2735","POLYAMINES, LIQUID, CORROSIVE, N.O.S. or AMINES, LIQUID, CORROSIVE, N.O.S.","8","","II","P4","A12.2.",200],
 ["UN2735","POLYAMINES, LIQUID, CORROSIVE, N.O.S. or AMINES, LIQUID, CORROSIVE, N.O.S.","8","","III","P5","A12.2.",200],
-["UN2734","POLYAMINES, LIQUID, CORROSIVE, FLAMMABLE, N.O.S. or AMINES, LIQUID, CORROSIVE, FLAMMABLE N.O.S.","8","3","I","P5","A12.2.",200],
-["UN2734","POLYAMINES, LIQUID, CORROSIVE, FLAMMABLE, N.O.S. or AMINES, LIQUID, CORROSIVE, FLAMMABLE N.O.S.","8","3","II","P5","A12.2.",200],
+["UN2734","POLYAMINES, LIQUID, CORROSIVE, FLAMMABLE, N.O.S. or AMINES, LIQUID, CORROSIVE, FLAMMABLE N.O.S.","8","3","I","P3","A12.2.",200],
+["UN2734","POLYAMINES, LIQUID, CORROSIVE, FLAMMABLE, N.O.S. or AMINES, LIQUID, CORROSIVE, FLAMMABLE N.O.S.","8","3","II","P4","A12.2.",200],
 ["UN3259","POLYAMINES, SOLID, CORROSIVE, N.O.S.","8","","I","P5","A12.3.",200],
 ["UN3259","POLYAMINES, SOLID, CORROSIVE, N.O.S.","8","","II","P5","A12.3.",200],
 ["UN3259","POLYAMINES, SOLID, CORROSIVE, N.O.S.","8","","III","P5","A12.3.",200],
@@ -2757,9 +2803,9 @@ function arrange(n,need,deck,far){
 ["UN2427","POTASSIUM CHLORATE, AQUEOUS SOLUTION","5.1","","III","P5, A2","A9.5.",201],
 ["UN1679","POTASSIUM CUPROCYANIDE","6.1","","II","P5","A10.5.",201],
 ["UN1680","POTASSIUM CYANIDE, SOLID","6.1","","I","P5, N74, N75","A10.5.",201],
-["UN3413","POTASSIUM CYANIDE, SOLUTION","6.1","","I","P5, N74, N75 P5, N74, N75","A10.4.",201],
+["UN3413","POTASSIUM CYANIDE, SOLUTION","6.1","","I","P5, N74, N75","A10.4.",201],
 ["UN3413","POTASSIUM CYANIDE, SOLUTION","6.1","","II","P5, N74, N75","A10.4.",201],
-["UN3413","POTASSIUM CYANIDE, SOLUTION","6.1","","III","","A10.4.",201],
+["UN3413","POTASSIUM CYANIDE, SOLUTION","6.1","","III","P5, N74, N75","A10.4.",201],
 ["UN1929","POTASSIUM DITHIONITE or POTASSIUM HYDROSULFITE","4.2","","II","P5, A8, A19, A20","A8.3.",201],
 ["UN1812","POTASSIUM FLUORIDE, SOLID","6.1","","III","P5","A10.5.",201],
 ["UN3422","POTASSIUM FLUORIDE, SOLUTION","6.1","","III","P5","A10.4.",201],
@@ -2905,7 +2951,7 @@ function arrange(n,need,deck,far){
 ["UN0483","RDX, DESENSITIZED","1.1D","","","P4","A5.6.",206],
 ["UN0072","RDX, WETTED with not less than 15% water by mass","1.1D","","","P4","A5.6.",206],
 ["UN2037","RECEPTACLES, SMALL, CONTAINING GAS or GAS CARTRIDGES (nonflammable) without release device, not refillable( and not exceeding 1L capacity)","2.2","","","P5","A6.3., A6.4.",206],
-["UN2037","RECEPTACLES, SMALL, CONTAINING GAS or GAS CARTRIDGES (flammable) without release device, not refillable( and not exceeding 1L capacity)","2.1","","","P5","A6.3., A6.4.",206],
+["UN2037","RECEPTACLES, SMALL, CONTAINING GAS or GAS CARTRIDGES (flammable) without release device, not refillable( and not exceeding 1L capacity)","2.1","","","P4","A6.3., A6.4.",206],
 ["UN2037","RECEPTACLES, SMALL, CONTAINING GAS or GAS CARTRIDGES (oxidizing) without a release device, non –refillable ( and not exceeding 1L capacity)","2.2","5.1","","P5, A14","A6.3., A6.4.",206],
 ["UN2037","RECEPTACLES, SMALL, CONTAINING GAS (toxic) without a release device, non-refillable","2.3","","","","FORBIDDEN",206],
 ["UN2037","RECEPTACLES, SMALL, CONTAINING GAS (toxic and corrosive) without a release device, non- refillable","2.3","8","","","FORBIDDEN",206],
@@ -3112,9 +3158,9 @@ function arrange(n,need,deck,far){
 ["UN2316","SODIUM CUPROCYANIDE, SOLID","6.1","","I","P5","A10.5.",213],
 ["UN2317","SODIUM CUPROCYANIDE, SOLUTION","6.1","","I","P3","A10.4.",213],
 ["UN1689","SODIUM CYANIDE, SOLID","6.1","","I","P3, N74, N75","A10.5.",213],
-["UN3414","SODIUM CYANIDE, SOLUTION","6.1","","I","P3, N74, N75 P4, N74, N75","A10.4",213],
-["UN3414","SODIUM CYANIDE, SOLUTION","6.1","","II","P5, N74, N75","A10.4",213],
-["UN3414","SODIUM CYANIDE, SOLUTION","6.1","","III","","A10.4",213],
+["UN3414","SODIUM CYANIDE, SOLUTION","6.1","","I","P3, N74, N75","A10.4",213],
+["UN3414","SODIUM CYANIDE, SOLUTION","6.1","","II","P4, N74, N75","A10.4",213],
+["UN3414","SODIUM CYANIDE, SOLUTION","6.1","","III","P5, N74, N75","A10.4",213],
 ["UN0234","SODIUM DINITRO-O-CRESOLATE, dry or wetted, with less than 15% water, by mass","1.3C","","","P4","A5.9.",213],
 ["UN3369","SODIUM DINITRO-O-CRESOLATE, WETTED, with not less than 10% water, by mass","4.1","","I","P4, 23, A8, A19, A20, N41, N84","A8.3.",213],
 ["UN1348","SODIUM DINITRO-O-CRESOLATE, WETTED, with not less than 15% water, by mass","4.1","6.1","I","P4, 23, A8, A19, A20, N41","A8.3.",213],
@@ -3554,16 +3600,13 @@ function arrange(n,need,deck,far){
 ["UN1713","ZINC CYANIDE","6.1","","I","P5","A10.5.",229],
 ["UN1931","ZINC DITHIONITE or ZINC HYDROSULFITE","9","","III","P5","A13.2.",229],
 ["UN1436","ZINC POWDER or ZINC DUST","4.3","4.2","I","P3, A19, N40","A8.3.",229],
-["UN1436","ZINC POWDER or ZINC DUST","4.3","4.2","II","P5, A19","A8.3.",229],
+["UN1436","ZINC POWDER or ZINC DUST","4.3","4.2","II","P4, A19","A8.3.",229],
 ["UN1436","ZINC POWDER or ZINC DUST","4.3","4.2","III","P5","A8.3.",229],
 ["UN2855","ZINC FLUOROSILICATE","6.1","","III","P5","A10.5.",229],
 ["UN1514","ZINC NITRATE","5.1","","II","P5","A9.6.",229],
 ["UN1515","ZINC PERMANGANATE","5.1","","II","P5","A9.6.",229],
 ["UN1516","ZINC PEROXIDE","5.1","","II","P5","A9.6.",229],
 ["UN1714","ZINC PHOSPHIDE","4.3","6.1","I","P3, A19, N40","A8.3.",229],
-["UN1436","ZINC POWDER or ZINC DUST","4.3","4.2","I","P3, A19, N40 P4, A19","A8.3.",229],
-["UN1436","ZINC POWDER or ZINC DUST","4.3","4.2","II","P5","A8.3.",229],
-["UN1436","ZINC POWDER or ZINC DUST","4.3","4.2","III","","A8.3.",229],
 ["UN2714","ZINC RESINATE","4.1","","III","P5, A1","A8.3.",229],
 ["UN2858","ZIRCONIUM, DRY, coiled wire, finished metal sheets, strip (thinner than 254 microns but not thinner than 18 microns)","4.1","","III","P5, A1","A8.3.",230],
 ["UN2009","ZIRCONIUM, DRY, finished sheets, strip, or coiled wire","4.2","","III","P5, A1, A19","A8.3.",230],
@@ -4641,7 +4684,7 @@ function arrange(n,need,deck,far){
 ["Zinc muriate solution, see ZINC CHLORIDE, SOLUTION (UN1840)",["1840"]],
 ["Zinc selenates, see SELENATES or SELENITES (UN2630)",["2630"]],
 ["Zinc selenite, see SELENATES or SELENITES (UN2630)",["2630"]],
-["Zinc silicofluoride, see ZINC FLUOROSILICATE (UN2855)",["2855"]]];</script>
+["Zinc silicofluoride, see ZINC FLUOROSILICATE (UN2855)",["2855"]]],DUP={"UN1436|4.3|II":"The manual lists this item twice, as P4 and as P5. The app uses P4, the stricter one. Ask a certifier.","UN2037|2.1|":"The manual lists this item twice, as P4 and as P5. The app uses P4, the stricter one. Ask a certifier.","UN2733|3|II":"The manual lists this item twice, as P4 and as P5. The app uses P4, the stricter one. Ask a certifier.","UN2733|3|III":"The manual lists this item twice, as P4 and as P5. The app uses P4, the stricter one. Ask a certifier.","UN2734|8|I":"The manual lists this item twice, as P3 and as P5. The app uses P3, the stricter one. Ask a certifier.","UN2734|8|II":"The manual lists this item twice, as P4 and as P5. The app uses P4, the stricter one. Ask a certifier.","UN3279|6.1|I":"The manual lists this item twice, as P3 and as P5. The app uses P3, the stricter one. Ask a certifier.","UN3279|6.1|II":"The manual lists this item twice, as P4 and as P5. The app uses P4, the stricter one. Ask a certifier.","UN1082|2.3|":"The manual lists this gas twice: once as P2 and once as FORBIDDEN. Ask a certifier before accepting it."};</script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -4664,6 +4707,7 @@ function make(un,name,cls,sub='',pg='',sp='',para='',page=0){
     if(/cyanide(?!s? ?hydrin)|hydrocyanic|cyanohydrin/i.test(name)&&!/thiocyan/i.test(name))i.cyan=true}
   if(cls==='2.1'&&un==='UN1950')i.aer=true;
   if(un==='UN2067')i.anf=true;
+  if(cls==='7')i.rad=/EXCEPTED PACKAGE/i.test(name)?'N':'?';
   if(cls==='7'&&/fissile/i.test(name)&&!/non-fissile/i.test(name))i.fissile=true;
   return i;
 }
@@ -4686,6 +4730,8 @@ const W={3:['X','Do not load together'],2:['O','Separate 88 in'],1:['!','Check c
 const lab=(i,n)=>`${n+1}. ${i.un?i.un+' ':''}${i.name}`;
 function asks(i){
   const a=[];
+  const cf=DUP[[i.un,i.cls,i.pg].join('|')];if(cf&&c40()&&S.cfg!=='cargo')a.push(cf);
+  if(div(i)==='7'&&radl(i)==='?')a.push('Which radioactive label? Treated as Yellow III until you say.');
   if(!i.cls)a.push('The table gives no class. Set it from the declaration.');
   if(i.state==='?'&&(i.cls==='8'||i.cls==='6.1'&&(i.pg||'I')==='I'))a.push('Liquid or solid? Treated as liquid until you say.');
   if(i.zone==='?'&&(i.cls!=='6.1'||key(i)))a.push('Hazard zone not stated. Treated as Zone A until you say.');
@@ -4696,7 +4742,7 @@ function asks(i){
 const ck=(i,k,t,dis)=>`<label class="ck"><input type="checkbox" data-k="${k}" ${i[k]?'checked':''} ${dis?'disabled':''}><span>${t}</span></label>`;
 const sel=(i,k,t,o)=>`<label>${t}<select data-k="${k}">${o.map(([v,l])=>`<option value="${v}" ${i[k]===v?'selected':''}>${l}</option>`).join('')}</select></label>`;
 function fields(i){
-  const c=i.cls,d=c.slice(0,3),h=[c40()&&S.cfg!=='cargo'&&/[34]/.test(pcode(i))?ck(i,'dev','Passenger deviation approved for this item'):'',sel(i,'cls','Class from the declaration',[['','Not set'],...CLS.map(x=>[x,cname(x)])])];
+  const c=i.cls,d=c.slice(0,3),h=[c40()&&S.cfg!=='cargo'&&/[34]/.test(pcode(i))&&!prov(i,'A4')||c40()&&S.cfg!=='cargo'&&pcode(i)==='5'&&prov(i,'A1')?(prov(i,'A1')&&pcode(i)==='5'?ck(i,'comb','Combination packaging (inner containers in an outer box)'):'')+ck(i,'dev','Passenger deviation approved for this item'):'',sel(i,'cls','Class from the declaration',[['','Not set'],...CLS.map(x=>[x,cname(x)])])];
   if(!/^1|^2|^7/.test(c))h.push(sel(i,'pg','Packing group',[['','None stated'],['I','I'],['II','II'],['III','III']]));
   if(c==='8'||c==='6.1')h.push(sel(i,'state','Form',[['?','Not sure (treat as liquid)'],['L','Liquid'],['S','Solid']]));
   if(c==='2.3'||c==='6.1'||c==='8'||c==='5.1')h.push(sel(i,'zone','Inhalation hazard zone',[['','Not an inhalation hazard'],['?','Not sure (treat as A)'],['A','A'],['B','B'],['C','C'],['D','D']].slice(c==='2.3'?1:0)));
@@ -4704,7 +4750,7 @@ function fields(i){
   if(c==='6.1')h.push(ck(i,'cyan','Cyanide or cyanide mixture'));
   if(c==='2.1')h.push(ck(i,'aer','Aerosol cans'));
   if(c==='5.1')h.push(ck(i,'anf','Ammonium nitrate fertilizer'));
-  if(c==='7')h.push(ck(i,'fissile','Fissile class III'),ck(i,'duth','Normal or depleted uranium, or thorium metal, in solid form'));
+  if(c==='7')h.push(sel(i,'rad','Radioactive label',[['?','Not sure (treat as Yellow III)'],['N','No label required'],['W','White I'],['Y2','Yellow II'],['Y3','Yellow III']]),ck(i,'med','For research, medical diagnosis or treatment'),ck(i,'fissile','Fissile class III'),ck(i,'duth','Normal or depleted uranium, or thorium metal, in solid form'));
   if(c==='3')h.push(ck(i,'drained','Drained, not purged, 500 ml (17 oz) or less left'));
   if(/^1..B/.test(c))h.push(ck(i,'mk663','Packed in an EOD MK 663 MOD 0 container'));
   if(c&&!/^1/.test(c)){h.push(sel(i,'store','Explosive storage letter, if assigned',[['','None'],...[...CG].map(x=>[x,x])]));
@@ -4714,17 +4760,17 @@ function fields(i){
 function groups(R,n){const g=[];for(let i=0;i<n;i++){const t=g.find(x=>x.every(j=>R[j+'-'+i].v!==3));t?t.push(i):g.push([i])}return g}
 let last='',fresh=0;
 function render(){
-  const ab=aboard(S.q);S.who=ab.who;
-  if(c40())S.pax=S.cfg==='cargo'||S.who===2?0:1;
+  const ab=aboard(S.q,hardStop(S.items,S.ch3));S.who=ab.who;
+  if(c40())S.pax=S.cfg==='cargo'||S.who>=2?0:1;
   const need=!c40()&&!S.ch3&&S.items.some((a,i)=>S.items.some((b,j)=>j>i&&pair(a,b,{ch3:0,pax:0}).v!==pair(a,b,{ch3:0,pax:1}).v));
   if(!need&&!c40())S.pax=0;$('paxq').hidden=!need;
   for(const k of['ch3','pax','ac','cfg'])for(const b of $(k).children)b.setAttribute('aria-pressed',b.dataset.v===String(S[k]));
   $('cfg').hidden=!c40();$('sum').textContent=`${c40()?'C-40A':'Other military aircraft'}, ${S.ch3?'Chapter 3 tactical':'standard airlift'}`;$('sum').style.color=S.ch3?'light-dark(#a83f00,#ff9a5c)':'';
-  $('whoq').hidden=!(c40()&&S.cfg!=='cargo'&&(S.items.some(i=>/[1-4]/.test(pcode(i))||/TYPE B\(M\)/i.test(i.name))||S.items.some((a,i)=>S.items.some((b,j)=>j>i&&pair(a,b,{ch3:S.ch3,pax:0}).v!==pair(a,b,{ch3:S.ch3,pax:1}).v))));
+  $('whoq').hidden=!(c40()&&S.cfg!=='cargo'&&S.items.length&&(S.items.some(i=>/[1-4]/.test(pcode(i))||div(i)==='7'&&radl(i)!=='N'||pcode(i)==='5'&&prov(i,'A1')&&!i.comb||DUP[[i.un,i.cls,i.pg].join('|')])||S.ch3||S.items.some((a,i)=>S.items.some((b,j)=>j>i&&pair(a,b,{ch3:S.ch3,pax:0}).v!==pair(a,b,{ch3:S.ch3,pax:1}).v))));
   $('ch3n').hidden=!S.ch3;$('demo').hidden=S.items.length>0;save();
   const I=S.items,n=I.length,R={},L=[];
   for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){const q=pair(I[a],I[b],S);R[a+'-'+b]=q;L.push([a,b,q])}
-  const P=I.map(ep),IS=I.map((i,k)=>c40()?itemIssues(i,{cfg:S.cfg,who:S.who,pos:P[k]}):[]),imax=Math.max(0,...IS.flat().map(x=>x.v));
+  const P=I.map(ep),IS=I.map((i,k)=>c40()?itemIssues(i,{cfg:S.cfg,who:S.who,pos:P[k]}):[]),LI=c40()&&n?loadIssue({ch3:S.ch3,cfg:S.cfg,who:ab.who,done:ab.done,part:S.q.m===1}):null,imax=Math.max(0,LI?LI.v:0,...IS.flat().map(x=>x.v));
   const G=c40()?L.filter(x=>needsGap(x[2])).map(x=>[...x,gap(P[x[0]],P[x[1]])]):[],gOf=(a,b)=>G.find(x=>x[0]===a&&x[1]===b)?.[3];
   const eff=x=>gOf(x[0],x[1])==='ok'&&!x[2].max?0:x[2].v,pm=L.reduce((m,x)=>Math.max(m,eff(x)),0),max=Math.max(pm,imax),V=$('verdict'),cnt=v=>L.filter(x=>x[2].v===v).length;
   const forb=I.filter(i=>/FORBIDDEN/.test(i.para)),ask=I.some(i=>asks(i).length),pl=(k,w)=>k+' '+w+(k===1?'':'s');
@@ -4733,20 +4779,20 @@ function render(){
   V.className=cls;V.querySelector('.ic').innerHTML=quiet?IC.add:IC[cls[1]];
   if(quiet){vb.textContent=n?'Add a second item':'Build your load';vp.textContent=n?'One item on the list. Compatibility needs at least two.':'Add each hazardous item, and every pair is checked.'}
   else{
-    vb.textContent=forb.length?(pm===3?'Do not load together':'Forbidden item listed'):pm===3?'Do not load together':imax===3?'Not with passengers':max===2?(L.every(x=>eff(x)<2||x[2].max)?'Separate to the maximum':G.some(x=>x[3]==='close'&&x[2].v===2)?'Pallets too close':'Separate items'):max===1?'Check conditions':ask?'Confirm item details':G.length?'Clear as planned':'No segregation required';
+    vb.textContent=forb.length?(pm===3?'Do not load together':'Forbidden item listed'):pm===3?'Do not load together':LI&&LI.v===3&&!IS.flat().some(x=>x.v===3)?'Not under Chapter 3':imax===3?IS.flat().some(x=>x.v===3&&!/A3\.3\.7/.test(x.ref))?'Not with passengers':'Too close to people':max===2?(L.every(x=>eff(x)<2||x[2].max)?'Separate to the maximum':G.some(x=>x[3]==='close'&&x[2].v===2)?'Pallets too close':'Separate items'):max===1?'Check conditions':ask?'Confirm item details':G.length?'Clear as planned':'No segregation required';
     const s=[];const planned=G.filter(x=>x[3]==='ok'&&!x[2].max).length,it3=IS.filter(x=>x.some(y=>y.v===3)).length,it1=IS.filter(x=>x.some(y=>y.v===1)&&!x.some(y=>y.v===3)).length;if(cnt(3))s.push(pl(cnt(3),'prohibited pair'));if(cnt(2))s.push(pl(cnt(2),'pair')+' to separate');if(cnt(1))s.push(pl(cnt(1),'pair')+' to check');
-    vp.textContent=(!L.length?'':s.length?s.join(', ')+` of ${L.length}.`:L.length===1?'This pair is clear.':`All ${L.length} pairs clear.`)+(planned?` ${planned} separated in your pallet plan.`:'')+(it3?' '+pl(it3,'item')+' not allowed with passengers.':'')+(it1?' '+pl(it1,'item')+' to check below.':'')+(forb.length?' '+pl(forb.length,'item')+' marked forbidden for military air.':'')+(ask?' Some items need confirming below.':'');
+    vp.textContent=(!L.length?'':s.length?s.join(', ')+` of ${L.length}.`:L.length===1?'This pair is clear.':`All ${L.length} pairs clear.`)+(planned?` ${planned} separated in your pallet plan.`:'')+(it3?' '+pl(it3,'item')+' not allowed as loaded.':'')+(LI?' Chapter 3 needs participants only.':'')+(it1?' '+pl(it1,'item')+' to check below.':'')+(forb.length?' '+pl(forb.length,'item')+' marked forbidden for military air.':'')+(ask?' Some items need confirming below.':'');
   }
   $('tally').hidden=n<2;$('tally').innerHTML=[[3,'Prohibited','--no'],[2,'Separate','--sep'],[1,'Check','--chk'],[0,'Clear','--ok']].map(([v,t,c])=>`<div style="--c:var(${c})"><b>${cnt(v)}</b>${t}</div>`).join('');
   $('bar').className=cls+($('bar').classList.contains('on')?' on':'');$('bar').firstElementChild.innerHTML=quiet?'':IC[cls[1]]+`<span>${esc(vb.textContent)}</span>`;
   if(!$('whoq').hidden){
-    const T=['Anyone else, or not sure','All duty or space required','Only exempt people'][ab.who],D=[ab.done?'P5 only. P4 and P3 need an approved deviation. P1 and P2 are not allowed.':'Until you finish the questions, the strictest rule applies.','P5 and P4 are allowed. P3 needs an approved deviation. P1 and P2 are not allowed.','P5, P4 and P3 are allowed with no deviation. P1 and P2 need a certifier.'][ab.who];
-    $('who').innerHTML=ab.show.map(k=>`<div class="qa"><b>${ASK[k][0]}</b>${ASK[k][1]?`<p>${ASK[k][1]}</p>`:''}<div class="seg" role="group" aria-label="${ASK[k][0]}"><button data-q="${k}" data-v="1" aria-pressed="${S.q[k]===1}">Yes</button><button data-q="${k}" data-v="0" aria-pressed="${S.q[k]===0}">No or not sure</button></div></div>`).join('')
-      +`<div class="res"><b>${ab.done?T:'Not finished'}</b>${D}</div><ul class="el">`+I.map((i,k)=>{const y=IS[k].filter(x=>/P[1-4]|A22/.test(x.ref)),v=Math.max(0,...y.map(x=>x.v));return`<li>${dia(i.cls)}<span>${k+1}. ${esc(i.un||cname(i.cls))}${pcode(i)?', code P'+pcode(i):''}</span><span class="tag v${v}">${v===3?'Not allowed':v===1?'Check':'Allowed'}</span></li>`}).join('')+'</ul>'
+    const T=['Anyone else, or not sure','All duty or space required','Only exempt people','Working aircrew only'][ab.who],D=[ab.done?'P5 only. P4 and P3 need an approved deviation. P1 and P2 are not allowed.':'Until you finish the questions, the strictest rule applies.','P5 and P4 are allowed. P3 needs an approved deviation. P1 and P2 are not allowed.','P5, P4 and P3 are allowed with no deviation. P1 and P2 need a certifier.','No passengers, so passenger codes do not apply. For toxic, irritating or corrosive fumes, each person needs a mask or closed oxygen system (1.9). P1 still needs a dedicated airlift.'][ab.who];
+    $('who').innerHTML=ab.show.map(k=>`<div class="qa"><b>${ASK[k][0]}</b>${ASK[k][1]?`<p>${ASK[k][1]}</p>`:''}<div class="seg" role="group" aria-label="${ASK[k][0]}"><button data-q="${k}" data-v="1" aria-pressed="${S.q[k]===1}">${k==='n'?'Yes, passengers':'Yes'}</button><button data-q="${k}" data-v="0" aria-pressed="${S.q[k]===0}">${k==='n'?'No, crew only':'No or not sure'}</button></div></div>`).join('')
+      +(ab.stop?`<div class="res no"><b>Not allowed with passengers</b>No deviation can be granted for this item, so duty status does not help.</div><div class="why"><b>What you can do</b><ul><li>Fly the item with working aircrew only.</li><li>Or leave the item off this flight.</li></ul><b>Possible exceptions</b><ul><li>A unit moving with its own cargo for a deployment, contingency, emergency or exercise. Participants are not counted as passengers (A22.1.4).</li><li>Guards, couriers, technical escorts and assigned maintenance do not need a deviation (A22.1.6.5).</li></ul><p>The manual does not say plainly that these people may fly with a code that never allows deviations. Have a certifier confirm first.</p></div><button data-x>Check an exception</button>`:`<div class="res"><b>${ab.done?T:'Not finished'}</b>${D}</div>`)+`<ul class="el">`+I.map((i,k)=>{const y=IS[k].filter(x=>/P[1-5]|A22|A507/.test(x.ref)),v=Math.max(0,...y.map(x=>x.v));return`<li>${dia(i.cls)}<span>${k+1}. ${esc(i.un||cname(i.cls))}${pcode(i)?', code P'+pcode(i):''}</span><span class="tag v${v}">${v===3?'Not allowed':v===1?'Check':'Allowed'}</span></li>`}).join('')+'</ul>'
       +'<button data-pc style="width:100%;margin-top:10px">What do the P codes mean?</button>'+(ab.show.length>1||ab.done?'<button id="whor">Start questions over</button>':'');
   }
-  $('whob').hidden=$('whoq').hidden;$('whob').textContent=ab.done?'Passenger eligibility: '+['anyone','duty or space required','exempt people'][ab.who]:'Check passenger eligibility';
-  let h='';
+  $('whob').hidden=$('whoq').hidden;$('whob').textContent=ab.done?'Passenger eligibility: '+ab.stop?'not allowed':['anyone','duty or space required','exempt people','crew only'][ab.who]:'Check passenger eligibility';
+  let h=LI?`<div class="warn${LI.v===3?' stop':''}">${esc(LI.why)} <small style="color:inherit">${esc(LI.ref)}</small><button data-elig>Check passenger eligibility</button></div>`:'';
   const planLine=(a,b,q)=>{const g=gOf(a,b);if(!g)return'';const d=Math.abs(P[a]-P[b])-1,ok=g==='ok';
     const t=g==='unset'?'Pick pallets to check the spacing.':g==='lobe'?'Same lower lobe. Measure at least 88 in all directions.':g==='lobes'?'Forward and aft lobes. Confirm at least 88 in between them.':g==='deck'?'One on the main deck, one in a lower lobe. Measure at least 88 in all directions.':P[a]===P[b]?`Too close: both on pallet ${P[a]}.`:g==='close'?`Too close: pallets ${P[a]} and ${P[b]} are side by side.`:q.max?`Pallets ${P[a]} and ${P[b]}, ${d} between. Use the greatest distance you can.`:`Planned: pallets ${P[a]} and ${P[b]}, ${d} full position${d===1?'':'s'} between.`;
     return`<div class="plan ${ok?'ok':'no'}">${IC[ok?0:1]}<span>${t}</span></div>`};
@@ -4760,14 +4806,14 @@ function render(){
     const hard=L.filter(x=>x[2].v>0).sort((x,y)=>y[2].v-x[2].v);
     if(hard.length)h+=`<h2>Conflicts <i>${hard.length} of ${L.length} pairs</i></h2>`+hard.map(([a,b,q])=>{const side=k=>`<div>${dia(I[k].cls)}<b class="cl">${esc(lab(I[k],k))}</b></div>`;return`<div class="pr"><div class="ph v${q.v}">${IC[q.v]}${q.max?'Separate to maximum':W[q.v][1]}</div><div class="vs">${side(a)}<i class="v${q.v}">${IC[q.v]}</i>${side(b)}</div><div class="pb"><p>${esc(q.why)}</p><small>${esc(q.ref)}</small>${planLine(a,b,q)}</div></div>`}).join('');
     if(max===3){const g=groups(R,n);h+=`<div class="split"><b>One way to split it</b><ol>${g.map((x,k)=>`<li><b>Load ${k+1}</b>${x.map(j=>`<span title="Item ${j+1}" style="display:grid;justify-items:center;font-size:13px">${dia(I[j].cls)}Item ${j+1}</span>`).join('')}</li>`).join('')}</ol><p class="mute">Separation rules still apply inside each load.</p></div>`}
-    h+=`<h2>Load list <i>${n} item${n===1?'':'s'}</i></h2>`+I.map((i,k)=>`<div class="item${i.id===fresh?' new':''}" data-i="${k}"><div class="top">${dia(i.cls)}<div><div class="nm">${k+1}. ${esc((i.un?i.un+' ':'')+i.name)}</div><div>${[cname(i.cls),i.pg&&'PG '+i.pg,i.sub&&'subsidiary '+esc(i.sub),i.zone&&i.zone!=='?'&&'Zone '+i.zone,i.state==='L'?'liquid':i.state==='S'?'solid':'',i.eq&&'excepted quantity',pcode(i)&&'P'+pcode(i),i.page&&'Table A4.1 p. '+i.page].filter(Boolean).join(', ')}</div></div><button class="x" data-rm aria-label="Remove item ${k+1}">${IC[3]}</button></div>`
-      +(/FORBIDDEN/.test(i.para)?'<div class="warn stop">Listed as FORBIDDEN for military air in Table A4.1.</div>':'')+IS[k].map(x=>`<div class="warn${x.v===3?' stop':''}">${esc(x.why)} <small style="color:inherit">${esc(x.ref)}</small>${/P[1-4]/.test(x.ref)&&!$('whoq').hidden?'<button data-elig>Check passenger eligibility</button>':''}</div>`).join('')+asks(i).map(t=>`<div class="warn">${t}</div>`).join('')+(c40()?`<div class="pos" role="group" aria-label="Position for item ${k+1}">${[...Array(DECK[S.cfg]).keys()].map(x=>`<button data-p="${x+1}" aria-pressed="${P[k]===x+1}">${S.cfg==='combi'?'Pallet ':''}${x+1}</button>`).join('')}<i class="br"></i>${[['F','Forward lobe'],['A','Aft lobe']].map(([p,t])=>`<button class="lo" data-p="${p}" aria-pressed="${P[k]===p}">${t}</button>`).join('')}</div>`:'')
+    h+=`<h2>Load list <i>${n} item${n===1?'':'s'}</i></h2>`+I.map((i,k)=>`<div class="item${i.id===fresh?' new':''}" data-i="${k}"><div class="top">${dia(i.cls)}<div><div class="nm">${k+1}. ${esc((i.un?i.un+' ':'')+i.name)}</div><div>${[cname(i.cls),i.pg&&'PG '+i.pg,i.sub&&'subsidiary '+esc(i.sub),i.zone&&i.zone!=='?'&&'Zone '+i.zone,i.state==='L'?'liquid':i.state==='S'?'solid':'',i.eq&&'excepted quantity',radl(i)&&radl(i)!=='?'&&{N:'no label',W:'White I',Y2:'Yellow II',Y3:'Yellow III'}[radl(i)],pcode(i)&&'P'+pcode(i),i.page&&'Table A4.1 p. '+i.page].filter(Boolean).join(', ')}</div></div><button class="x" data-rm aria-label="Remove item ${k+1}">${IC[3]}</button></div>`
+      +(/FORBIDDEN/.test(i.para)?'<div class="warn stop">Listed as FORBIDDEN for military air in Table A4.1.</div>':'')+IS[k].map(x=>`<div class="warn${x.v===3?' stop':''}">${esc(x.why)} <small style="color:inherit">${esc(x.ref)}</small>${/P[1-5]|A507/.test(x.ref)&&!$('whoq').hidden?'<button data-elig>Check passenger eligibility</button>':''}</div>`).join('')+asks(i).map(t=>`<div class="warn">${t}</div>`).join('')+(c40()?`<div class="pos" role="group" aria-label="Position for item ${k+1}">${[...Array(DECK[S.cfg]).keys()].map(x=>`<button data-p="${x+1}" aria-pressed="${P[k]===x+1}">${S.cfg==='combi'?'Pallet ':''}${x+1}</button>`).join('')}<i class="br"></i>${[['F','Forward lobe'],['A','Aft lobe']].map(([p,t])=>`<button class="lo" data-p="${p}" aria-pressed="${P[k]===p}">${t}</button>`).join('')}</div>`:'')
       +(i.fissile&&!i.fisOk?'<button data-fis>Confirmed: fissile class III</button> ':'')
       +(!i.un&&!i.cnf&&/^(8|6.1|7|9|2.1)$/.test(i.cls)?'<button data-cnf>Details are correct</button> ':'')
       +`<details ${open.has(i.id)?'open':''}><summary>Edit details ${IC.dn}</summary><div class="fields">${fields(i)}</div></details></div>`).join('');
     if(n>2)h+='<h2>All pairs <i>'+L.length+'</i></h2><div class="scroll"><table><tr><th class="name">Item</th>'+I.map((_,b)=>`<th>${b+1}</th>`).join('')+'</tr>'+I.map((i,a)=>`<tr><th class="name">${a+1}. ${esc(i.un?i.un+' ('+cname(i.cls)+')':'Class '+cname(i.cls))}</th>`+I.map((_,b)=>{if(a===b)return'<td class="self"></td>';const q=R[Math.min(a,b)+'-'+Math.max(a,b)];return`<td class="${gOf(Math.min(a,b),Math.max(a,b))==='ok'&&!q.max?'g':q.v?'v'+q.v:'g'}" title="${W[q.v][1]}" aria-label="${W[q.v][1]}">${W[q.v][0]||'✓'}</td>`}).join('')+'</tr>').join('')+'</table></div><p class="mute">X prohibited, O separate (green once planned), ! check condition, ✓ no restriction.</p>';
     h+='<div class="row"><button id="copy">Copy results</button><button id="clear">Clear list</button></div><textarea id="cp" hidden readonly rows="8" style="width:100%;font:inherit;color:inherit;background:var(--bg)"></textarea>';
-    last=['HAZMAT load check: '+vb.textContent,`${S.ch3?'Chapter 3 tactical':'Standard airlift'}${need?S.pax?', passengers aboard':', cargo only':''}${c40()?', C-40A '+{cargo:'all cargo',combi:'combi',pax:'all passenger'}[S.cfg]+(S.cfg==='cargo'?'':', aboard: '+['anyone','all duty or space required','exempt people only'][S.who]):''}`,'',...I.map((i,k)=>lab(i,k)+` (${cname(i.cls)}${i.pg?', PG '+i.pg:''})${P[k]?low(P[k])?{F:', forward lower lobe',A:', aft lower lobe',L:', lower lobe'}[P[k]]:', pallet '+P[k]:''}`),'',...L.filter(x=>x[2].v).map(([a,b,q])=>`Items ${a+1} and ${b+1}: ${q.max?'Separate to maximum':W[q.v][1]}. ${q.why} [${q.ref}]${gOf(a,b)==='ok'?` Planned on pallets ${P[a]} and ${P[b]}.`:''}`),...IS.flatMap((x,k)=>x.map(y=>`Item ${k+1}: ${y.why} [${y.ref}]`)),...forb.map(i=>i.un+': listed as FORBIDDEN for military air'),'','Rules and UN data: AFMAN 24-604, Change 1 (17 Aug 2026). Unofficial job aid.'].join('\n');
+    last=['HAZMAT load check: '+vb.textContent,`${S.ch3?'Chapter 3 tactical':'Standard airlift'}${need?S.pax?', passengers aboard':', cargo only':''}${c40()?', C-40A '+{cargo:'all cargo',combi:'combi',pax:'all passenger'}[S.cfg]+(S.cfg==='cargo'?'':', aboard: '+['anyone','all duty or space required','exempt people only','working aircrew only'][S.who]):''}`,'',...I.map((i,k)=>lab(i,k)+` (${cname(i.cls)}${i.pg?', PG '+i.pg:''})${P[k]?low(P[k])?{F:', forward lower lobe',A:', aft lower lobe',L:', lower lobe'}[P[k]]:', pallet '+P[k]:''}`),'',...L.filter(x=>x[2].v).map(([a,b,q])=>`Items ${a+1} and ${b+1}: ${q.max?'Separate to maximum':W[q.v][1]}. ${q.why} [${q.ref}]${gOf(a,b)==='ok'?` Planned on pallets ${P[a]} and ${P[b]}.`:''}`),...IS.flatMap((x,k)=>x.map(y=>`Item ${k+1}: ${y.why} [${y.ref}]`)),...(LI?[LI.why+' ['+LI.ref+']']:[]),...forb.map(i=>i.un+': listed as FORBIDDEN for military air'),'','Rules and UN data: AFMAN 24-604, Change 1 (17 Aug 2026). Unofficial job aid.'].join('\n');
   }
   $('res').innerHTML=h;fresh=0;
 }
@@ -4806,11 +4852,11 @@ $('clsadd').onclick=()=>{const c=$('clsel').value;const i=make('','Class '+cname
 $('demo').onclick=()=>{const f=(u,p)=>make(...DB.find(r=>r[0]===u&&(!p||r[4]===p)));S.items=S.items.concat([f('UN1203'),f('UN2794'),f('UN3480'),f('UN0012')]);render()};
 for(const k of['ch3','pax','ac','cfg'])$(k).onclick=e=>{const b=e.target.closest('button');if(b){S[k]=k==='ac'||k==='cfg'?b.dataset.v:+b.dataset.v;render()}};
 const elig=()=>$('whoq').scrollIntoView({block:'start'});$('whob').onclick=elig;
-$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pc!==undefined){show('pcodes');return}if(b.id==='whor')S.q={};else S.q[b.dataset.q]=+b.dataset.v;render()};
+$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pc!==undefined){show('pcodes');return}if(b.id==='whor')S.q={};else if(b.dataset.x!==undefined)S.q.x=1;else S.q[b.dataset.q]=+b.dataset.v;render()};
 $('res').addEventListener('change',e=>{
   const k=e.target.dataset.k,box=e.target.closest('.item');if(!k||!box)return;const i=S.items[+box.dataset.i];
   open.add(i.id);
-  if(k==='cls'){const v=e.target.value,m=make(i.un,i.name,v,i.sub,i.pg,v[0]===(i.cls||'')[0]?i.sp:'',v[0]===(i.cls||'')[0]?i.para:/FORB/.test(i.para)?'FORBIDDEN':'',i.page);m.id=i.id;m.pos=i.pos;m.dev=i.dev;S.items[+box.dataset.i]=m}
+  if(k==='cls'){const v=e.target.value,m=make(i.un,i.name,v,i.sub,i.pg,v[0]===(i.cls||'')[0]?i.sp:'',v[0]===(i.cls||'')[0]?i.para:/FORB/.test(i.para)?'FORBIDDEN':'',i.page);m.id=i.id;m.pos=i.pos;m.dev=i.dev;if(v===i.cls)Object.assign(m,i);S.items[+box.dataset.i]=m}
   else i[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;
   const j=S.items[+box.dataset.i];if(j.eq&&eqBar(j))j.eq=false;
   render();
