@@ -29,7 +29,7 @@ input,select{background:var(--card);border:1px solid var(--line);padding:0 14px;
 <style>
 header{background:var(--deep);color:#fff;padding:14px 0 12px}
 header .in{display:flex;align-items:center;gap:12px}header svg{width:36px;height:36px;flex:none}
-header span{display:block;font-size:13px;color:#c3c5c8;margin-top:3px}
+#ver{font-size:13px;font-weight:700;color:#141516;background:#f26a1b;border-radius:6px;padding:2px 7px;margin-left:4px;vertical-align:2px;font-stretch:100%}header span{display:block;font-size:13px;color:#c3c5c8;margin-top:3px}
 #vw{background:var(--deep);padding:0 0 18px;border-radius:0 0 24px 24px}
 #verdict{border-radius:18px;padding:18px;background:#2a2c2f;color:#fff;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;transition:background .25s}
 #verdict .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:2.5px solid currentColor}#verdict .ic svg{width:28px;height:28px}
@@ -53,11 +53,17 @@ header span{display:block;font-size:13px;color:#c3c5c8;margin-top:3px}
 .pos{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}.pos button{flex:1 1 32px;min-height:44px;padding:0;border-radius:10px;background:var(--bg);font-variant-numeric:tabular-nums}.pos .br{flex:1 0 100%;height:0}.pos .lo{flex:1 1 40%}.pos [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .plan{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-weight:650;font-size:15px;line-height:1.3}.plan svg{width:20px;height:20px}.plan.ok{color:light-dark(#0b6a3a,#7fd6a6)}.plan.no{color:light-dark(#b01027,#ff9aa8)}
 .modes{display:grid;gap:8px;margin:18px 0 4px}
-.who{display:grid;gap:8px}.who button{text-align:left;padding:10px 14px;line-height:1.25;background:var(--bg)}.who small{display:block;font-weight:500;margin-top:2px}.who [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.who [aria-pressed=true] small{color:inherit}
+#whoq{scroll-margin-top:60px}#whoq h3{margin:0 0 4px;font-size:18px;font-weight:750;font-stretch:108%}
+.qa{padding:12px 0;border-top:1px solid var(--line)}.qa:first-child{border-top:0}.qa b{display:block;line-height:1.3;font-weight:650}.qa p{margin:3px 0 0!important;font-size:14px!important;color:var(--mute)}.qa .seg{margin-top:9px}
+.res{border-radius:12px;padding:12px;margin:4px 0 0;background:var(--soft);font-size:15px;line-height:1.35}.res b{display:block;font-size:17px;margin-bottom:2px}
+.el{list-style:none;margin:10px 0 0;padding:0}.el li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.25}.el .dia{width:36px;height:36px}
+.tag{border-radius:8px;padding:5px 9px;font-weight:700;font-size:13px}
+#whob{width:100%;margin-top:10px;background:#fff;color:#141516;border:0}#whor{width:100%;margin-top:10px}
+.warn button{display:block;margin-top:8px;width:100%;background:#fff;color:#141516;border:0}
 .ask{background:var(--card);border:2px solid var(--chk);border-radius:16px;padding:14px;margin:12px 0}.ask p{margin:4px 0 12px;font-size:15px}
 </style>
-<header><div class="in"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 1 49 25 25 49 1 25Z" fill="#fff"/><path d="M23.6 6.5V43.5L5 25Z" fill="#f26a1b"/><path d="M26.4 6.5V43.5L45 25Z" fill="#c4122b"/></svg><div><h1>HAZMAT load check</h1><span>AFMAN 24-604, Change 1 (17 Aug 2026)</span></div></div></header>
-<div id="vw"><div class="in"><div id="verdict" aria-live="polite"><div class="ic"></div><div><b></b><p></p></div></div><div id="tally" hidden></div></div></div>
+<header><div class="in"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 1 49 25 25 49 1 25Z" fill="#fff"/><path d="M23.6 6.5V43.5L5 25Z" fill="#f26a1b"/><path d="M26.4 6.5V43.5L45 25Z" fill="#c4122b"/></svg><div><h1>HAZMAT load check <small id="ver">v10</small></h1><span>AFMAN 24-604, Change 1 (17 Aug 2026)</span></div></div></header>
+<div id="vw"><div class="in"><div id="verdict" aria-live="polite"><div class="ic"></div><div><b></b><p></p></div></div><div id="tally" hidden></div><button id="whob" hidden>Check passenger eligibility</button></div></div>
 <div id="bar" aria-hidden="true"><div class="in"></div></div>
 <main>
 <section id="load">
@@ -67,7 +73,7 @@ header span{display:block;font-size:13px;color:#c3c5c8;margin-top:3px}
 <div class="seg" id="ac" role="group" aria-label="Aircraft"><button data-v="c40">C-40A</button><button data-v="gen">Other military aircraft</button></div>
 <div class="seg" id="ch3" role="group" aria-label="Mission type"><button data-v="0">Standard airlift</button><button data-v="1">Chapter 3 tactical</button></div></details>
 </div>
-<div id="whoq" class="ask" hidden><b>Who is aboard?</b><p>This load has items with passenger limits.</p><div class="who" id="who" role="group" aria-label="Who is aboard"><button data-v="0">Anyone else, or not sure<small>Includes space available</small></button><button data-v="1">All duty or space required</button><button data-v="2">Only exempt people<small>Participants, guards, couriers, technical escorts, maintenance assigned to this aircraft</small></button></div></div>
+<div id="whoq" class="ask" hidden><h3>Passenger eligibility</h3><div id="who"></div></div>
 <div id="paxq" class="ask" hidden><b>Will passengers be aboard?</b><p>This load has explosives that may only go together on cargo aircraft.</p><div class="seg" id="pax" role="group" aria-label="Passengers aboard"><button data-v="0">No, cargo only</button><button data-v="1">Yes</button></div></div>
 <p class="mute" id="ch3n" hidden>Use only for cargo approved to move under Chapter 3 of the manual.</p>
 <style>
@@ -139,7 +145,7 @@ th{font-weight:650;padding:2px 6px}th.name{position:sticky;left:-8px;text-align:
 <h2>C-40A mode</h2>
 <p>All cargo has 8 pallets and combi has 3, in one row, 88 in along the aircraft, numbered from the nose. A pair that must be separated passes only when at least one full pallet position is between the two. It does not check weight and balance, dry ice limits or food on the same pallet.</p>
 <p>With passengers aboard, it checks each item's P code (Table A4.2). Hazmat can also go in the forward or aft lower lobe in any setup. The lobes cannot be reached in flight, so only life-saving appliances (UN2990 and UN3072) pass there without a check, based on paragraph 1.11.4.</p>
-<p>Exempt people are those in A22.1.6.5: participants, guards, couriers, technical escorts responsible for the cargo, and maintenance personnel assigned to the aircraft. Everyone aboard must be exempt to use that choice. All cargo assumes no passengers. Other aircraft get the compatibility check only.</p>
+<p>Exempt people are those in A22.1.6.5: participants, guards, couriers, technical escorts responsible for the cargo, and maintenance personnel assigned to the aircraft. The app asks up to four questions to work out who is aboard, and uses the strictest rule until they are answered. A no or not sure answer never loosens a result. All cargo assumes no passengers. Other aircraft get the compatibility check only.</p>
 <h2>How it handles doubt</h2>
 <p>If the lookup does not say whether a Class 8 item is liquid, or which hazard zone a 2.3 gas is in, the app assumes the stricter case and asks you to confirm. Only the primary hazard is used, as A18.2.1 requires.</p>
 <h2>When items conflict</h2>
@@ -316,6 +322,22 @@ function itemIssues(i,m){
   }
   if(low(m.pos)&&!bellyOk(i))o.push(r(C,'The lower lobes cannot be reached in flight, and hazmat must be accessible. Only the items listed in 1.11 are excepted.','1.8.2 and 1.11'));
   return o;
+}
+// Who-is-aboard questions. Answers 1 yes, 0 no or not sure, undefined unanswered.
+const ASK={
+  m:['Is this a unit moving for a deployment, contingency, emergency or exercise?','Or a SAAM flown only for that unit.'],
+  u:['Is everyone aboard part of that unit?','Guards, couriers, technical escorts for this cargo and maintenance assigned to this aircraft are fine too.'],
+  c:['Is all the hazmat that unit\'s own cargo?',''],
+  g:['Is everyone aboard a guard, courier, technical escort for this cargo, or maintenance assigned to this aircraft?',''],
+  d:['Is everyone aboard a duty or space required passenger?','Answer no if anyone is flying space available.']};
+// Returns the questions to show, and who: 0 anyone, 1 duty, 2 exempt. done is false until the path is finished.
+function aboard(q){
+  const show=['m'],end=(who,done)=>({show,who,done});
+  if(q.m===undefined)return end(0,false);
+  if(q.m){show.push('u');if(q.u===undefined)return end(0,false);
+    if(q.u){show.push('c');if(q.c===undefined)return end(0,false);if(q.c)return end(2,true)}}
+  else{show.push('g');if(q.g===undefined)return end(0,false);if(q.g)return end(2,true)}
+  show.push('d');return q.d===undefined?end(0,false):end(q.d?1:0,true);
 }
 const needsGap=q=>q.v===O||/Note 5$/.test(q.ref);
 // ok: one full position between. Anything else: not met, or cannot be confirmed here
@@ -4600,7 +4622,7 @@ function arrange(n,need,deck,far){
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const KEY='hazload1';let S={items:[],ch3:0,pax:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.items))S=s}catch(e){}
-S.ac=S.ac||'c40';S.cfg=S.cfg||'cargo';S.who=S.who||0;
+S.ac=S.ac||'c40';S.cfg=S.cfg||'cargo';S.q=S.q||{};S.who=0;
 const open=new Set(),c40=()=>S.ac==='c40',ep=i=>!c40()?0:i.pos==='B'?'F':low(i.pos)?i.pos:S.cfg==='pax'?'L':i.pos>=1&&i.pos<=DECK[S.cfg]?i.pos:0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const CLS=['1.1A','1.1B','1.1C','1.1D','1.1E','1.1F','1.1G','1.1J','1.1L','1.2B','1.2C','1.2D','1.2E','1.2F','1.2G','1.2H','1.2J','1.2K','1.2L','1.3C','1.3F','1.3G','1.3H','1.3J','1.3K','1.3L','1.4B','1.4C','1.4D','1.4E','1.4F','1.4G','1.4S','1.5D','1.6N','2.1','2.2','2.3','3','4.1','4.2','4.3','5.1','5.2','6.1','6.2','7','8','9','CL'];
@@ -4667,10 +4689,11 @@ function fields(i){
 function groups(R,n){const g=[];for(let i=0;i<n;i++){const t=g.find(x=>x.every(j=>R[j+'-'+i].v!==3));t?t.push(i):g.push([i])}return g}
 let last='',fresh=0;
 function render(){
+  const ab=aboard(S.q);S.who=ab.who;
   if(c40())S.pax=S.cfg==='cargo'||S.who===2?0:1;
   const need=!c40()&&!S.ch3&&S.items.some((a,i)=>S.items.some((b,j)=>j>i&&pair(a,b,{ch3:0,pax:0}).v!==pair(a,b,{ch3:0,pax:1}).v));
   if(!need&&!c40())S.pax=0;$('paxq').hidden=!need;
-  for(const k of['ch3','pax','ac','cfg','who'])for(const b of $(k).children)b.setAttribute('aria-pressed',b.dataset.v===String(S[k]));
+  for(const k of['ch3','pax','ac','cfg'])for(const b of $(k).children)b.setAttribute('aria-pressed',b.dataset.v===String(S[k]));
   $('cfg').hidden=!c40();$('sum').textContent=`${c40()?'C-40A':'Other military aircraft'}, ${S.ch3?'Chapter 3 tactical':'standard airlift'}`;$('sum').style.color=S.ch3?'light-dark(#a83f00,#ff9a5c)':'';
   $('whoq').hidden=!(c40()&&S.cfg!=='cargo'&&(S.items.some(i=>/[1-4]/.test(pcode(i))||/TYPE B\(M\)/i.test(i.name))||S.items.some((a,i)=>S.items.some((b,j)=>j>i&&pair(a,b,{ch3:S.ch3,pax:0}).v!==pair(a,b,{ch3:S.ch3,pax:1}).v))));
   $('ch3n').hidden=!S.ch3;$('demo').hidden=S.items.length>0;save();
@@ -4691,6 +4714,13 @@ function render(){
   }
   $('tally').hidden=n<2;$('tally').innerHTML=[[3,'Prohibited','--no'],[2,'Separate','--sep'],[1,'Check','--chk'],[0,'Clear','--ok']].map(([v,t,c])=>`<div style="--c:var(${c})"><b>${cnt(v)}</b>${t}</div>`).join('');
   $('bar').className=cls+($('bar').classList.contains('on')?' on':'');$('bar').firstElementChild.innerHTML=quiet?'':IC[cls[1]]+`<span>${esc(vb.textContent)}</span>`;
+  if(!$('whoq').hidden){
+    const T=['Anyone else, or not sure','All duty or space required','Only exempt people'][ab.who],D=[ab.done?'P5 only. P4 and P3 need an approved deviation. P1 and P2 are not allowed.':'Until you finish the questions, the strictest rule applies.','P5 and P4 are allowed. P3 needs an approved deviation. P1 and P2 are not allowed.','P5, P4 and P3 are allowed with no deviation. P1 and P2 need a certifier.'][ab.who];
+    $('who').innerHTML=ab.show.map(k=>`<div class="qa"><b>${ASK[k][0]}</b>${ASK[k][1]?`<p>${ASK[k][1]}</p>`:''}<div class="seg" role="group" aria-label="${ASK[k][0]}"><button data-q="${k}" data-v="1" aria-pressed="${S.q[k]===1}">Yes</button><button data-q="${k}" data-v="0" aria-pressed="${S.q[k]===0}">No or not sure</button></div></div>`).join('')
+      +`<div class="res"><b>${ab.done?T:'Not finished'}</b>${D}</div><ul class="el">`+I.map((i,k)=>{const y=IS[k].filter(x=>/P[1-4]|A22/.test(x.ref)),v=Math.max(0,...y.map(x=>x.v));return`<li>${dia(i.cls)}<span>${k+1}. ${esc(i.un||cname(i.cls))}${pcode(i)?', code P'+pcode(i):''}</span><span class="tag v${v}">${v===3?'Not allowed':v===1?'Check':'Allowed'}</span></li>`}).join('')+'</ul>'
+      +(ab.show.length>1||ab.done?'<button id="whor">Start questions over</button>':'');
+  }
+  $('whob').hidden=$('whoq').hidden;$('whob').textContent=ab.done?'Passenger eligibility: '+['anyone','duty or space required','exempt people'][ab.who]:'Check passenger eligibility';
   let h='';
   const planLine=(a,b,q)=>{const g=gOf(a,b);if(!g)return'';const d=Math.abs(P[a]-P[b])-1,ok=g==='ok';
     const t=g==='unset'?'Pick pallets to check the spacing.':g==='lobe'?'Same lower lobe. Measure at least 88 in all directions.':g==='lobes'?'Forward and aft lobes. Confirm at least 88 in between them.':g==='deck'?'One on the main deck, one in a lower lobe. Measure at least 88 in all directions.':P[a]===P[b]?`Too close: both on pallet ${P[a]}.`:g==='close'?`Too close: pallets ${P[a]} and ${P[b]} are side by side.`:q.max?`Pallets ${P[a]} and ${P[b]}, ${d} between. Use the greatest distance you can.`:`Planned: pallets ${P[a]} and ${P[b]}, ${d} full position${d===1?'':'s'} between.`;
@@ -4706,7 +4736,7 @@ function render(){
     if(hard.length)h+=`<h2>Conflicts <i>${hard.length} of ${L.length} pairs</i></h2>`+hard.map(([a,b,q])=>{const side=k=>`<div>${dia(I[k].cls)}<b class="cl">${esc(lab(I[k],k))}</b></div>`;return`<div class="pr"><div class="ph v${q.v}">${IC[q.v]}${q.max?'Separate to maximum':W[q.v][1]}</div><div class="vs">${side(a)}<i class="v${q.v}">${IC[q.v]}</i>${side(b)}</div><div class="pb"><p>${esc(q.why)}</p><small>${esc(q.ref)}</small>${planLine(a,b,q)}</div></div>`}).join('');
     if(max===3){const g=groups(R,n);h+=`<div class="split"><b>One way to split it</b><ol>${g.map((x,k)=>`<li><b>Load ${k+1}</b>${x.map(j=>`<span title="Item ${j+1}" style="display:grid;justify-items:center;font-size:13px">${dia(I[j].cls)}Item ${j+1}</span>`).join('')}</li>`).join('')}</ol><p class="mute">Separation rules still apply inside each load.</p></div>`}
     h+=`<h2>Load list <i>${n} item${n===1?'':'s'}</i></h2>`+I.map((i,k)=>`<div class="item${i.id===fresh?' new':''}" data-i="${k}"><div class="top">${dia(i.cls)}<div><div class="nm">${k+1}. ${esc((i.un?i.un+' ':'')+i.name)}</div><div>${[cname(i.cls),i.pg&&'PG '+i.pg,i.sub&&'subsidiary '+esc(i.sub),i.zone&&i.zone!=='?'&&'Zone '+i.zone,i.state==='L'?'liquid':i.state==='S'?'solid':'',i.eq&&'excepted quantity',pcode(i)&&'P'+pcode(i),i.page&&'Table A4.1 p. '+i.page].filter(Boolean).join(', ')}</div></div><button class="x" data-rm aria-label="Remove item ${k+1}">${IC[3]}</button></div>`
-      +(/FORBIDDEN/.test(i.para)?'<div class="warn stop">Listed as FORBIDDEN for military air in Table A4.1.</div>':'')+IS[k].map(x=>`<div class="warn${x.v===3?' stop':''}">${esc(x.why)} <small style="color:inherit">${esc(x.ref)}</small></div>`).join('')+asks(i).map(t=>`<div class="warn">${t}</div>`).join('')+(c40()?`<div class="pos" role="group" aria-label="Position for item ${k+1}">${[...Array(DECK[S.cfg]).keys()].map(x=>`<button data-p="${x+1}" aria-pressed="${P[k]===x+1}">${S.cfg==='combi'?'Pallet ':''}${x+1}</button>`).join('')}<i class="br"></i>${[['F','Forward lobe'],['A','Aft lobe']].map(([p,t])=>`<button class="lo" data-p="${p}" aria-pressed="${P[k]===p}">${t}</button>`).join('')}</div>`:'')
+      +(/FORBIDDEN/.test(i.para)?'<div class="warn stop">Listed as FORBIDDEN for military air in Table A4.1.</div>':'')+IS[k].map(x=>`<div class="warn${x.v===3?' stop':''}">${esc(x.why)} <small style="color:inherit">${esc(x.ref)}</small>${/P[1-4]/.test(x.ref)&&!$('whoq').hidden?'<button data-elig>Check passenger eligibility</button>':''}</div>`).join('')+asks(i).map(t=>`<div class="warn">${t}</div>`).join('')+(c40()?`<div class="pos" role="group" aria-label="Position for item ${k+1}">${[...Array(DECK[S.cfg]).keys()].map(x=>`<button data-p="${x+1}" aria-pressed="${P[k]===x+1}">${S.cfg==='combi'?'Pallet ':''}${x+1}</button>`).join('')}<i class="br"></i>${[['F','Forward lobe'],['A','Aft lobe']].map(([p,t])=>`<button class="lo" data-p="${p}" aria-pressed="${P[k]===p}">${t}</button>`).join('')}</div>`:'')
       +(i.fissile&&!i.fisOk?'<button data-fis>Confirmed: fissile class III</button> ':'')
       +(!i.un&&!i.cnf&&/^(8|6.1|7|9|2.1)$/.test(i.cls)?'<button data-cnf>Details are correct</button> ':'')
       +`<details ${open.has(i.id)?'open':''}><summary>Edit details ${IC.dn}</summary><div class="fields">${fields(i)}</div></details></div>`).join('');
@@ -4749,7 +4779,9 @@ $('clsel').innerHTML=CLS.map(c=>`<option value="${c}">${cname(c)}</option>`).joi
 $('byclass').onclick=()=>{$('cls').hidden=!$('cls').hidden};
 $('clsadd').onclick=()=>{const c=$('clsel').value;const i=make('','Class '+cname(c)+' item',c);add(i);open.add(i.id);$('cls').hidden=true;render()};
 $('demo').onclick=()=>{const f=(u,p)=>make(...DB.find(r=>r[0]===u&&(!p||r[4]===p)));S.items=S.items.concat([f('UN1203'),f('UN2794'),f('UN3480'),f('UN0012')]);render()};
-for(const k of['ch3','pax','ac','cfg','who'])$(k).onclick=e=>{const b=e.target.closest('button');if(b){S[k]=k==='ac'||k==='cfg'?b.dataset.v:+b.dataset.v;render()}};
+for(const k of['ch3','pax','ac','cfg'])$(k).onclick=e=>{const b=e.target.closest('button');if(b){S[k]=k==='ac'||k==='cfg'?b.dataset.v:+b.dataset.v;render()}};
+const elig=()=>$('whoq').scrollIntoView({block:'start'});$('whob').onclick=elig;
+$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='whor')S.q={};else S.q[b.dataset.q]=+b.dataset.v;render()};
 $('res').addEventListener('change',e=>{
   const k=e.target.dataset.k,box=e.target.closest('.item');if(!k||!box)return;const i=S.items[+box.dataset.i];
   open.add(i.id);
@@ -4763,13 +4795,14 @@ let armed=0;
 $('res').addEventListener('click',async e=>{
   const box=e.target.closest('.item');
   if(e.target.closest('[data-rm]')){const k=+box.dataset.i,[x]=S.items.splice(k,1);render();toast('Removed '+(x.un||x.name),()=>S.items.splice(k,0,x));return}
+  if(e.target.closest('[data-elig]')){elig();return}
   const pb=e.target.closest('[data-p]');if(pb){const i=S.items[+box.dataset.i],v=low(pb.dataset.p)?pb.dataset.p:+pb.dataset.p;i.pos=i.pos===v?0:v;render();return}
   if(e.target.id==='arr'){const M=S.items.map((i,k)=>k).filter(k=>!low(ep(S.items[k]))),nd=[];for(let a=0;a<M.length;a++)for(let b=a+1;b<M.length;b++)if(needsGap(pair(S.items[M[a]],S.items[M[b]],S)))nd.push([a,b]);
     const g=arrange(M.length,nd,DECK[S.cfg],!!S.ch3);if(!g){$('arrm').innerHTML=`<b>No arrangement on ${DECK[S.cfg]} pallets gives every pair a full position between.</b> Take an item off or split the load.`;return}
     const old=S.items.map(i=>i.pos);M.forEach((k,j)=>S.items[k].pos=g[j]);const L0=S.items.slice();render();toast('Pallets assigned',()=>L0.forEach((i,k)=>i.pos=old[k]));return}
   if(e.target.dataset.fis!==undefined){S.items[+box.dataset.i].fisOk=true;render()}
   if(e.target.dataset.cnf!==undefined){S.items[+box.dataset.i].cnf=true;render()}
-  if(e.target.id==='clear'){if(armed){const x=S.items;S.who=0;S.items=[];armed=0;render();scrollTo({top:0});toast('List cleared',()=>S.items=x.concat(S.items))}else{armed=1;e.target.textContent='Tap again to clear';clearTimeout(toast.a);toast.a=setTimeout(()=>{armed=0;if($('clear'))$('clear').textContent='Clear list'},3000)}}
+  if(e.target.id==='clear'){if(armed){const x=S.items;S.q={};S.items=[];armed=0;render();scrollTo({top:0});toast('List cleared',()=>S.items=x.concat(S.items))}else{armed=1;e.target.textContent='Tap again to clear';clearTimeout(toast.a);toast.a=setTimeout(()=>{armed=0;if($('clear'))$('clear').textContent='Clear list'},3000)}}
   if(e.target.id==='copy'){try{await navigator.clipboard.writeText(last);e.target.textContent='Copied'}catch(x){const c=$('cp');c.hidden=false;c.value=last;c.focus();c.select()}}
 });
 const show=s=>{for(const x of['load','ref','about'])$(x).hidden=x!==s;$('vw').hidden=s!=='load';for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.s===s);scrollTo(0,0)};
