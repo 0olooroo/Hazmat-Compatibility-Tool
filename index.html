@@ -62,7 +62,7 @@ header .in{display:flex;align-items:center;gap:12px}header svg{width:36px;height
 .warn button{display:block;margin-top:8px;width:100%;background:#fff;color:#141516;border:0}
 .ask{background:var(--card);border:2px solid var(--chk);border-radius:16px;padding:14px;margin:12px 0}.ask p{margin:4px 0 12px;font-size:15px}
 </style>
-<header><div class="in"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 1 49 25 25 49 1 25Z" fill="#fff"/><path d="M23.6 6.5V43.5L5 25Z" fill="#f26a1b"/><path d="M26.4 6.5V43.5L45 25Z" fill="#c4122b"/></svg><div><h1>HAZMAT load check <small id="ver">v10</small></h1><span>AFMAN 24-604, Change 1 (17 Aug 2026)</span></div></div></header>
+<header><div class="in"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 1 49 25 25 49 1 25Z" fill="#fff"/><path d="M23.6 6.5V43.5L5 25Z" fill="#f26a1b"/><path d="M26.4 6.5V43.5L45 25Z" fill="#c4122b"/></svg><div><h1>HAZMAT load check <small id="ver">v11</small></h1><span>AFMAN 24-604, Change 1 (17 Aug 2026)</span></div></div></header>
 <div id="vw"><div class="in"><div id="verdict" aria-live="polite"><div class="ic"></div><div><b></b><p></p></div></div><div id="tally" hidden></div><button id="whob" hidden>Check passenger eligibility</button></div></div>
 <div id="bar" aria-hidden="true"><div class="in"></div></div>
 <main>
@@ -132,6 +132,27 @@ th{font-weight:650;padding:2px 6px}th.name{position:sticky;left:-8px;text-align:
 <div class="scroll" id="t2"></div><h2>Table A18.2 notes</h2><ol id="n2"></ol>
 <p class="mute">Notes are condensed. Read the publication for the exact wording.</p>
 </section>
+<section id="pcodes" hidden>
+<h2>P codes</h2>
+<p>A P code tells you if an item can fly with passengers. It does not tell you what the item can be loaded with. The lower the number, the stricter the rule.</p>
+<div class="pc"><b class="big v0">P5</b><div><b>No passenger limits</b><p>Passenger or cargo aircraft.</p><small>Example: Gasoline, UN1203</small></div></div><div class="pc"><b class="big v1">P4</b><div><b>Duty passengers OK</b><p>Cargo aircraft only, but duty and space required passengers may fly with it. Anyone else needs an approved deviation.</p><small>Example: Black powder, UN0027</small></div></div><div class="pc"><b class="big v3">P3</b><div><b>Deviation needed</b><p>Cargo aircraft only. Passengers need an approved deviation.</p><small>Example: Sodium cyanide, UN1689</small></div></div><div class="pc"><b class="big v3">P2</b><div><b>Never with passengers</b><p>Cargo aircraft only. No deviation can be granted.</p><small>Example: Red fuming nitric acid, UN2032</small></div></div><div class="pc"><b class="big v3">P1</b><div><b>Dedicated airlift only</b><p>Needs its own mission, such as a SAAM. No deviation can be granted.</p><small>Example: Bromine, UN1744</small></div></div>
+<p class="mute">Packing group matters. The same UN number can have a different code in each group, so match the declaration. Codes are in Table A4.1, column 7, and defined in Table A4.2.</p>
+<h2>Who can fly with what</h2>
+<div class="card"><table class="elig"><tr><th></th><th>Anyone else</th><th>Duty or space req.</th><th>Exempt</th></tr><tr><th>P5</th><td class="v0">OK</td><td class="v0">OK</td><td class="v0">OK</td></tr><tr><th>P4</th><td class="v1">Check</td><td class="v0">OK</td><td class="v0">OK</td></tr><tr><th>P3</th><td class="v3">No</td><td class="v3">No</td><td class="v0">OK</td></tr><tr><th>P2</th><td class="v3">No</td><td class="v3">No</td><td class="v1">Check</td></tr><tr><th>P1</th><td class="v3">No</td><td class="v3">No</td><td class="v1">Check</td></tr></table><p class="mute">No: not allowed, but P3 can go if a deviation is approved. Check on P4: some people need a deviation. Check on P1 and P2: ask a certifier.</p></div>
+<h2>Which group are they?</h2>
+<div class="card"><h3>Exempt</h3><p>No deviation needed (A22.1.6.5):</p><ul><li>Participants</li><li>Guards</li><li>Couriers</li><li>Technical escorts responsible for the cargo</li><li>Maintenance personnel assigned to support that aircraft</li></ul><p>Everyone aboard must be in this group to use it.</p></div>
+<div class="card"><h3>What makes a participant</h3><p>All three must be true:</p><ul><li>The unit is moving for a deployment, contingency, emergency or exercise, or on a SAAM flown only for that unit.</li><li>They belong to the unit that is moving.</li><li>The cargo is that unit's own.</li></ul><p>Being active duty is not enough. Anyone outside the unit counts as a passenger (A22.1.4 and Attachment 1).</p></div>
+<div class="card"><h3>Duty or space required</h3><p>On official travel, but not moving with their unit. P5 and P4 are fine. P3 needs a deviation.</p></div>
+<div class="card"><h3>Anyone else</h3><p>Includes people flying space available. Only P5 is free of limits. For a mixed group, go by the most restricted person aboard.</p></div>
+<button class="wide" data-go="load">Answer the questions for my load</button>
+<h2>If a deviation is approved</h2>
+<div class="card"><ul><li>The command with operational control of the aircraft sets who approves it. It is for exceptional cases only.</li><li>Put the approval statement and deviation number on every copy of the passenger manifest.</li><li>Keep passengers separated from the item.</li><li>Have an aircrew member watch passengers and keep them as far away as possible.</li><li>No deviations on contracted commercial aircraft.</li></ul><p class="mute">A deviation is about passengers. A waiver is about items that are not compatible. See A22.1.2 and A22.1.6.</p></div>
+<h2>Special cases</h2>
+<div class="card"><h3>Radioactive, Class 7</h3><p>With a Yellow II or Yellow III label, passengers may fly only if the total transport index is 50 or less, no Yellow III package is over 3.0, and it is for research or medical use. Never with a Type B(M) package (A22.1.7).</p></div>
+<div class="card"><h3>Dry ice, UN1845</h3><p>It is P5, but passengers must sit forward of it (A3.3.9.6.2). The C-40A combi seats them behind the cargo, so ask a certifier.</p></div>
+<div class="card"><h3>Some explosive pairs</h3><p>A few pairs may go together on cargo aircraft only. The app turns them red when passengers are aboard (Table A18.2 notes).</p></div>
+<p class="mute">Condensed from AFMAN 24-604, Change 1. Read the publication for the exact wording.</p>
+</section>
 <section id="about" hidden>
 <h2>Where the data comes from</h2>
 <p><b>Compatibility rules:</b> Attachment 18 of the 6 June 2025 edition, incorporating Change 1, 17 August 2026.</p>
@@ -155,12 +176,16 @@ th{font-weight:650;padding:2px 6px}th.name{position:sticky;left:-8px;text-align:
 </main>
 <style>
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--deep);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
-nav button{background:none;border:0;color:#c3c5c8;min-height:56px;flex:1;max-width:240px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px}
+nav button{white-space:nowrap;padding:0 4px;background:none;border:0;color:#c3c5c8;min-height:56px;flex:1;max-width:240px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px}
 nav .plus{order:9;color:#fff}nav .plus i{background:var(--hi);color:#141516;border-radius:12px;padding:3px 16px}nav.typing{display:none}nav [aria-pressed=true]{color:#fff}nav [aria-pressed=true] svg{color:var(--hi)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}.card h3{margin:0;font-size:17px;font-weight:700}.card ul{margin:8px 0;padding-left:20px}.card li{margin:5px 0}.card p{margin:6px 0 0}
+.pc{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}.pc p{margin:2px 0 4px;line-height:1.35}.pc .big{display:grid;place-items:center;height:58px;border-radius:12px;font-size:23px;font-weight:800}
+.elig{width:100%;table-layout:fixed}.elig th{min-width:0;font-size:13px;line-height:1.2;padding:4px 2px}.elig td{min-width:0;height:44px;font-size:14px}.elig th:first-child{width:44px;font-size:16px;font-weight:800}
+.wide{width:100%;background:var(--ink);color:var(--bg);border:0;margin-top:4px}
 #ref ol{padding-left:26px}#ref li{margin:8px 0}#about h2{display:block}
 </style>
 <div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
-<nav aria-label="Views"><button data-add class="plus"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i>Add</button><button data-s="load"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Load</button><button data-s="ref"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg>Tables</button><button data-s="about"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>About</button></nav>
+<nav aria-label="Views"><button data-add class="plus"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i>Add</button><button data-s="load"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 21 12 12 21 3 12Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Load</button><button data-s="ref"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg>Tables</button><button data-s="pcodes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>P codes</button><button data-s="about"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>About</button></nav>
 <script>
 // AFMAN 24-604 / NAVSUP PUB 505, Attachment 18. Rows and columns share this order.
 const COLS=['1.1','1.3','1.4','1.5','1.6','2.1','2.2','2.3A','2.3','3','4.1','4.2','4.3','5.1','5.2','6.1A','7','8','9L'];
@@ -4718,7 +4743,7 @@ function render(){
     const T=['Anyone else, or not sure','All duty or space required','Only exempt people'][ab.who],D=[ab.done?'P5 only. P4 and P3 need an approved deviation. P1 and P2 are not allowed.':'Until you finish the questions, the strictest rule applies.','P5 and P4 are allowed. P3 needs an approved deviation. P1 and P2 are not allowed.','P5, P4 and P3 are allowed with no deviation. P1 and P2 need a certifier.'][ab.who];
     $('who').innerHTML=ab.show.map(k=>`<div class="qa"><b>${ASK[k][0]}</b>${ASK[k][1]?`<p>${ASK[k][1]}</p>`:''}<div class="seg" role="group" aria-label="${ASK[k][0]}"><button data-q="${k}" data-v="1" aria-pressed="${S.q[k]===1}">Yes</button><button data-q="${k}" data-v="0" aria-pressed="${S.q[k]===0}">No or not sure</button></div></div>`).join('')
       +`<div class="res"><b>${ab.done?T:'Not finished'}</b>${D}</div><ul class="el">`+I.map((i,k)=>{const y=IS[k].filter(x=>/P[1-4]|A22/.test(x.ref)),v=Math.max(0,...y.map(x=>x.v));return`<li>${dia(i.cls)}<span>${k+1}. ${esc(i.un||cname(i.cls))}${pcode(i)?', code P'+pcode(i):''}</span><span class="tag v${v}">${v===3?'Not allowed':v===1?'Check':'Allowed'}</span></li>`}).join('')+'</ul>'
-      +(ab.show.length>1||ab.done?'<button id="whor">Start questions over</button>':'');
+      +'<button data-pc style="width:100%;margin-top:10px">What do the P codes mean?</button>'+(ab.show.length>1||ab.done?'<button id="whor">Start questions over</button>':'');
   }
   $('whob').hidden=$('whoq').hidden;$('whob').textContent=ab.done?'Passenger eligibility: '+['anyone','duty or space required','exempt people'][ab.who]:'Check passenger eligibility';
   let h='';
@@ -4746,7 +4771,7 @@ function render(){
   }
   $('res').innerHTML=h;fresh=0;
 }
-const toast=(t,u)=>{clearTimeout(toast.t);$('toast').hidden=false;$('toast').firstElementChild.textContent=t;$('undo').onclick=()=>{u();$('toast').hidden=true;render()};toast.t=setTimeout(()=>$('toast').hidden=true,5000)};
+const toast=(t,u)=>{clearTimeout(toast.t);$('toast').hidden=false;$('toast').firstElementChild.textContent=t;$('undo').hidden=false;$('undo').onclick=()=>{u();$('toast').hidden=true;render()};toast.t=setTimeout(()=>$('toast').hidden=true,5000)};
 const rk=r=>[r[0],r[1],r[4]].join('|');
 function chips(){const r=(S.recent||[]).map(k=>DB.find(x=>rk(x)===k)).filter(Boolean);$('rec').hidden=!r.length;$('rec').innerHTML=r.map(x=>`<button data-r="${esc(rk(x))}" aria-label="Add ${esc(x[0]+' '+x[1])}">${dia(x[2])}${esc(x[0])}</button>`).join('')+'<button data-rc style="padding:0 16px">Clear recents</button>'}
 const pick=r=>{S.recent=[rk(r),...(S.recent||[]).filter(k=>k!==rk(r))].slice(0,10);add(make(...r));chips()};
@@ -4781,7 +4806,7 @@ $('clsadd').onclick=()=>{const c=$('clsel').value;const i=make('','Class '+cname
 $('demo').onclick=()=>{const f=(u,p)=>make(...DB.find(r=>r[0]===u&&(!p||r[4]===p)));S.items=S.items.concat([f('UN1203'),f('UN2794'),f('UN3480'),f('UN0012')]);render()};
 for(const k of['ch3','pax','ac','cfg'])$(k).onclick=e=>{const b=e.target.closest('button');if(b){S[k]=k==='ac'||k==='cfg'?b.dataset.v:+b.dataset.v;render()}};
 const elig=()=>$('whoq').scrollIntoView({block:'start'});$('whob').onclick=elig;
-$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='whor')S.q={};else S.q[b.dataset.q]=+b.dataset.v;render()};
+$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pc!==undefined){show('pcodes');return}if(b.id==='whor')S.q={};else S.q[b.dataset.q]=+b.dataset.v;render()};
 $('res').addEventListener('change',e=>{
   const k=e.target.dataset.k,box=e.target.closest('.item');if(!k||!box)return;const i=S.items[+box.dataset.i];
   open.add(i.id);
@@ -4805,12 +4830,13 @@ $('res').addEventListener('click',async e=>{
   if(e.target.id==='clear'){if(armed){const x=S.items;S.q={};S.items=[];armed=0;render();scrollTo({top:0});toast('List cleared',()=>S.items=x.concat(S.items))}else{armed=1;e.target.textContent='Tap again to clear';clearTimeout(toast.a);toast.a=setTimeout(()=>{armed=0;if($('clear'))$('clear').textContent='Clear list'},3000)}}
   if(e.target.id==='copy'){try{await navigator.clipboard.writeText(last);e.target.textContent='Copied'}catch(x){const c=$('cp');c.hidden=false;c.value=last;c.focus();c.select()}}
 });
-const show=s=>{for(const x of['load','ref','about'])$(x).hidden=x!==s;$('vw').hidden=s!=='load';for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.s===s);scrollTo(0,0)};
+const show=s=>{for(const x of['load','ref','pcodes','about'])$(x).hidden=x!==s;$('vw').hidden=s!=='load';for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.s===s);scrollTo(0,0)};
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.add!==undefined){show('load');$('q').focus()}else show(b.dataset.s)};
 const tab=(H,T,N)=>'<table><tr><th class="name">Class</th>'+H.map(h=>`<th>${N[h]||h}</th>`).join('')+'</tr>'+H.map(a=>`<tr><th class="name">${N[a]||a}</th>`+[...T[a]].map(c=>`<td class="${c==='X'?'v3':c==='O'?'v2':''}">${c==='.'?'':c}</td>`).join('')+'</tr>').join('')+'</table>';
 $('t1').innerHTML=tab(COLS,T1,COLNAME);$('t2').innerHTML=tab([...CG],T2,{});
 $('n1').innerHTML=Object.values(NOTES1).map(t=>`<li>${t}</li>`).join('');$('n2').innerHTML=Object.values(NOTES2).map(t=>`<li>${t}</li>`).join('');
 new IntersectionObserver(([e])=>$('bar').classList.toggle('on',!e.isIntersecting&&!$('load').hidden&&$('verdict').className!=='')).observe($('verdict'));
+document.querySelector('[data-go]').onclick=()=>{show('load');if($('whoq').hidden){toast('No passenger limits to check. Choose Combi or All pax and add items.',()=>{});$('undo').hidden=true}else elig()};
 show('load');render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
